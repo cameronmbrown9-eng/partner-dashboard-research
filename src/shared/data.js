@@ -19,8 +19,9 @@ export const LINKS = linksJson.links;
 export const METRICS = metricsJson;
 export const EXEMPTIONS = exemptionsJson.exemptions;
 export const PLANNED_DEVICES_TOTAL = partnersJson.plannedDevicesTotal;
-/** Project instruments allocated but not at any site (e.g. a unit in hand awaiting placement). */
-export const ALLOCATED_UNPLACED = (partnersJson.deviceNotes && partnersJson.deviceNotes.allocatedUnplaced) || [];
+/** The device register: one row per planned instrument, numbered across the whole project (partners.json → deviceRegister). */
+export const DEVICE_REGISTER = partnersJson.deviceRegister || { devices: [], alsoOnAccount: [], bySite: [], twoDeviceSites: [], counts: {}, notes: [] };
+const registerCount = (...statuses) => DEVICE_REGISTER.devices.filter((d) => statuses.includes(d.status)).length;
 
 /** Sites shown on the map and in the contact table: everything except closed. */
 export const LISTED_PARTNERS = ALL_PARTNERS.filter((p) => p.status !== 'closed');
@@ -43,8 +44,8 @@ export const networkStats = () => {
   const counted = ALL_PARTNERS.filter((p) => p.status === 'active' || p.status === 'planned-install');
   const provinces = [...new Set(counted.map((p) => p.prov))].sort();
   const cities = new Set(counted.map((p) => `${p.city}|${p.prov}`)).size;
-  const deployedDevices = active.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);
-  const allocatedDevices = counted.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0) + ALLOCATED_UNPLACED.length;
+  const deployedDevices = active.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);     // built and allocated to an operating site
+  const allocatedDevices = counted.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);   // allocated to a site, built or in assembly
   return {
     signedPartners: signed.length,
     onboarding: ONBOARDING_PARTNERS.length,
@@ -55,7 +56,9 @@ export const networkStats = () => {
     deployedDevices,
     allocatedDevices,
     plannedInstallDevices: planned.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0),
-    allocatedUnplaced: ALLOCATED_UNPLACED.length,
+    inAssemblyDevices: registerCount('In assembly'),
+    toBuildDevices: registerCount('Not built'),
+    approvalPendingDevices: registerCount('Approval pending'),
     devicesToAssign: Math.max(0, PLANNED_DEVICES_TOTAL - allocatedDevices),
     plannedDevicesTotal: PLANNED_DEVICES_TOTAL,
     mobileSites: counted.filter(hasMobile),

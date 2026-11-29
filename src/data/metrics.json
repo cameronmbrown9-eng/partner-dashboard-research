@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-11-16T12:09:33-05:00",
- "pullTimestamp": "2026-11-16T12:07:42-05:00",
- "dataAsOf": "2026-11-16",
+ "generatedAt": "2026-11-29T04:44:32-05:00",
+ "pullTimestamp": "2026-11-27T11:15:07-05:00",
+ "dataAsOf": "2026-11-27",
  "source": "scatr.ca allScanData via scatr_full_pull/run.sh (Nov 2022 \u2192 present); organisation = username",
  "definitions": {
   "pointOfCareScan": "A scan under a partner site's account for which the instrument recorded a result.",
@@ -11,27 +11,27 @@
  },
  "fiscalYearNow": "FY2026-27",
  "totals": {
-  "scanRecordsAllTime": 20036,
-  "noResultRecords": 3312,
+  "scanRecordsAllTime": 20136,
+  "noResultRecords": 3332,
   "excludedAccountRecords": 0,
   "preShipmentChecks": 217,
   "labScansAllTime": 2134,
   "labScansFiscalYearToDate": 92,
   "labScansLast12Months": 257,
   "lastLabScan": "2026-06-23",
-  "lastPartnerScan": "2026-11-16",
-  "pocAllTime": 14373,
-  "pocPhase2SinceJun27_2024": 8834,
+  "lastPartnerScan": "2026-11-26",
+  "pocAllTime": 14453,
+  "pocPhase2SinceJun27_2024": 8914,
   "pocByFiscalYear": {
    "FY2023-24": 3812,
    "FY2024-25": 5886,
    "FY2025-26": 3257,
-   "FY2026-27": 1418
+   "FY2026-27": 1498
   },
-  "pocFiscalYearToDate": 1418,
-  "pocLast12Months": 2767,
+  "pocFiscalYearToDate": 1498,
+  "pocLast12Months": 2847,
   "devicesOnScatrDashboard": 25,
-  "labRecordsAllTime": 2279,
+  "labRecordsAllTime": 2286,
   "sitesWithPocAllTime": 22,
   "sitesWithPocLast12Months": 18
  },
@@ -248,7 +248,7 @@
   },
   {
    "month": "2026-11",
-   "poc": 84,
+   "poc": 164,
    "lab": 0
   }
  ],
@@ -423,7 +423,7 @@
   },
   {
    "month": "2026-11",
-   "labRecords": 3
+   "labRecords": 10
   }
  ],
  "sites": [
@@ -495,11 +495,11 @@
    "username": "sanguenhealth",
    "site": "Sanguen Health Centre",
    "known": true,
-   "pocAllTime": 4255,
-   "pocFiscalYearToDate": 701,
-   "pocLast12Months": 1085,
+   "pocAllTime": 4291,
+   "pocFiscalYearToDate": 737,
+   "pocLast12Months": 1121,
    "firstScan": "2023-07-22",
-   "lastScan": "2026-11-15",
+   "lastScan": "2026-11-25",
    "monthly": [
     {
      "month": "2025-12",
@@ -547,7 +547,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 42
+     "poc": 78
     }
    ],
    "deviceIds": [
@@ -561,11 +561,11 @@
    "username": "londoncts",
    "site": "Regional HIV/AIDS Connection (RHAC)",
    "known": true,
-   "pocAllTime": 2741,
-   "pocFiscalYearToDate": 177,
-   "pocLast12Months": 472,
+   "pocAllTime": 2745,
+   "pocFiscalYearToDate": 181,
+   "pocLast12Months": 476,
    "firstScan": "2023-06-03",
-   "lastScan": "2026-11-13",
+   "lastScan": "2026-11-26",
    "monthly": [
     {
      "month": "2025-12",
@@ -613,7 +613,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 7
+     "poc": 11
     }
    ],
    "deviceIds": [
@@ -626,11 +626,11 @@
    "username": "sandyhill",
    "site": "Sandy Hill Community Health Centre",
    "known": true,
-   "pocAllTime": 1657,
-   "pocFiscalYearToDate": 159,
-   "pocLast12Months": 298,
+   "pocAllTime": 1676,
+   "pocFiscalYearToDate": 178,
+   "pocLast12Months": 317,
    "firstScan": "2023-05-27",
-   "lastScan": "2026-11-13",
+   "lastScan": "2026-11-25",
    "monthly": [
     {
      "month": "2025-12",
@@ -678,7 +678,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 5
+     "poc": 24
     }
    ],
    "deviceIds": [
@@ -690,11 +690,11 @@
    "username": "ottawainnercityhealth",
    "site": "Ottawa Inner City Health",
    "known": true,
-   "pocAllTime": 1627,
-   "pocFiscalYearToDate": 108,
-   "pocLast12Months": 350,
+   "pocAllTime": 1630,
+   "pocFiscalYearToDate": 111,
+   "pocLast12Months": 353,
    "firstScan": "2023-05-27",
-   "lastScan": "2026-06-12",
+   "lastScan": "2026-11-26",
    "monthly": [
     {
      "month": "2025-12",
@@ -742,7 +742,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 0
+     "poc": 3
     }
    ],
    "deviceIds": [
@@ -1327,11 +1327,11 @@
    "username": "aidsnb",
    "site": "AIDS New Brunswick",
    "known": true,
-   "pocAllTime": 39,
-   "pocFiscalYearToDate": 36,
-   "pocLast12Months": 36,
+   "pocAllTime": 41,
+   "pocFiscalYearToDate": 38,
+   "pocLast12Months": 38,
    "firstScan": "2025-09-26",
-   "lastScan": "2026-11-16",
+   "lastScan": "2026-11-21",
    "monthly": [
     {
      "month": "2025-12",
@@ -1379,11 +1379,74 @@
     },
     {
      "month": "2026-11",
-     "poc": 11
+     "poc": 13
     }
    ],
    "deviceIds": [
     19
+   ]
+  },
+  {
+   "username": "rps",
+   "site": "Renfrew Paramedic Services",
+   "known": true,
+   "pocAllTime": 37,
+   "pocFiscalYearToDate": 21,
+   "pocLast12Months": 32,
+   "firstScan": "2025-07-17",
+   "lastScan": "2026-11-25",
+   "monthly": [
+    {
+     "month": "2025-12",
+     "poc": 0
+    },
+    {
+     "month": "2026-01",
+     "poc": 2
+    },
+    {
+     "month": "2026-02",
+     "poc": 7
+    },
+    {
+     "month": "2026-03",
+     "poc": 2
+    },
+    {
+     "month": "2026-04",
+     "poc": 1
+    },
+    {
+     "month": "2026-05",
+     "poc": 4
+    },
+    {
+     "month": "2026-06",
+     "poc": 3
+    },
+    {
+     "month": "2026-07",
+     "poc": 3
+    },
+    {
+     "month": "2026-08",
+     "poc": 0
+    },
+    {
+     "month": "2026-09",
+     "poc": 0
+    },
+    {
+     "month": "2026-10",
+     "poc": 3
+    },
+    {
+     "month": "2026-11",
+     "poc": 7
+    }
+   ],
+   "deviceIds": [
+    22
    ]
   },
   {
@@ -1450,77 +1513,14 @@
    ]
   },
   {
-   "username": "rps",
-   "site": "Renfrew Paramedic Services",
-   "known": true,
-   "pocAllTime": 30,
-   "pocFiscalYearToDate": 14,
-   "pocLast12Months": 25,
-   "firstScan": "2025-07-17",
-   "lastScan": "2026-10-15",
-   "monthly": [
-    {
-     "month": "2025-12",
-     "poc": 0
-    },
-    {
-     "month": "2026-01",
-     "poc": 2
-    },
-    {
-     "month": "2026-02",
-     "poc": 7
-    },
-    {
-     "month": "2026-03",
-     "poc": 2
-    },
-    {
-     "month": "2026-04",
-     "poc": 1
-    },
-    {
-     "month": "2026-05",
-     "poc": 4
-    },
-    {
-     "month": "2026-06",
-     "poc": 3
-    },
-    {
-     "month": "2026-07",
-     "poc": 3
-    },
-    {
-     "month": "2026-08",
-     "poc": 0
-    },
-    {
-     "month": "2026-09",
-     "poc": 0
-    },
-    {
-     "month": "2026-10",
-     "poc": 3
-    },
-    {
-     "month": "2026-11",
-     "poc": 0
-    }
-   ],
-   "deviceIds": [
-    22
-   ]
-  },
-  {
    "username": "boylestreet",
    "site": "Boyle Street Service Society",
    "known": true,
-   "pocAllTime": 25,
-   "pocFiscalYearToDate": 24,
-   "pocLast12Months": 25,
+   "pocAllTime": 31,
+   "pocFiscalYearToDate": 30,
+   "pocLast12Months": 31,
    "firstScan": "2026-02-10",
-   "lastScan": "2026-11-10",
+   "lastScan": "2026-11-26",
    "monthly": [
     {
      "month": "2025-12",
@@ -1568,7 +1568,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 8
+     "poc": 14
     }
    ],
    "deviceIds": [
@@ -1643,11 +1643,11 @@
    "username": "breakawaycs",
    "site": "Breakaway",
    "known": true,
-   "pocAllTime": 11,
-   "pocFiscalYearToDate": 6,
-   "pocLast12Months": 6,
+   "pocAllTime": 14,
+   "pocFiscalYearToDate": 9,
+   "pocLast12Months": 9,
    "firstScan": "2025-08-21",
-   "lastScan": "2026-11-12",
+   "lastScan": "2026-11-19",
    "monthly": [
     {
      "month": "2025-12",
@@ -1695,7 +1695,7 @@
     },
     {
      "month": "2026-11",
-     "poc": 6
+     "poc": 9
     }
    ],
    "deviceIds": [
@@ -1902,9 +1902,9 @@
    "canonicalUsername": "niagaracts",
    "canonicalSite": "Positive Living Niagara",
    "mostRecentUsername": "sanguenhealth",
-   "mostRecentUsernameLastScan": "2026-11-15",
-   "pocAllTime": 1156,
-   "lastScan": "2026-11-15",
+   "mostRecentUsernameLastScan": "2026-11-25",
+   "pocAllTime": 1192,
+   "lastScan": "2026-11-25",
    "usernames": [
     {
      "username": "niagaracts",
@@ -1913,8 +1913,8 @@
     },
     {
      "username": "sanguenhealth",
-     "poc": 120,
-     "lastScan": "2026-11-15"
+     "poc": 156,
+     "lastScan": "2026-11-25"
     }
    ]
   },
@@ -2007,9 +2007,9 @@
    "canonicalUsername": "londoncts",
    "canonicalSite": "Regional HIV/AIDS Connection (RHAC)",
    "mostRecentUsername": "breakawaycs",
-   "mostRecentUsernameLastScan": "2026-11-12",
-   "pocAllTime": 1720,
-   "lastScan": "2026-11-12",
+   "mostRecentUsernameLastScan": "2026-11-19",
+   "pocAllTime": 1723,
+   "lastScan": "2026-11-19",
    "usernames": [
     {
      "username": "londoncts",
@@ -2018,8 +2018,8 @@
     },
     {
      "username": "breakawaycs",
-     "poc": 11,
-     "lastScan": "2026-11-12"
+     "poc": 14,
+     "lastScan": "2026-11-19"
     }
    ]
   },
@@ -2082,14 +2082,14 @@
    "canonicalUsername": "ottawainnercityhealth",
    "canonicalSite": "Ottawa Inner City Health",
    "mostRecentUsername": "ottawainnercityhealth",
-   "mostRecentUsernameLastScan": "2026-06-12",
-   "pocAllTime": 1209,
-   "lastScan": "2026-06-12",
+   "mostRecentUsernameLastScan": "2026-11-26",
+   "pocAllTime": 1212,
+   "lastScan": "2026-11-26",
    "usernames": [
     {
      "username": "ottawainnercityhealth",
-     "poc": 1204,
-     "lastScan": "2026-06-12"
+     "poc": 1207,
+     "lastScan": "2026-11-26"
     },
     {
      "username": "guelphchc",
@@ -2121,14 +2121,14 @@
    "canonicalUsername": "londoncts",
    "canonicalSite": "Regional HIV/AIDS Connection (RHAC)",
    "mostRecentUsername": "londoncts",
-   "mostRecentUsernameLastScan": "2026-11-13",
-   "pocAllTime": 1619,
-   "lastScan": "2026-11-13",
+   "mostRecentUsernameLastScan": "2026-11-26",
+   "pocAllTime": 1623,
+   "lastScan": "2026-11-26",
    "usernames": [
     {
      "username": "londoncts",
-     "poc": 1027,
-     "lastScan": "2026-11-13"
+     "poc": 1031,
+     "lastScan": "2026-11-26"
     },
     {
      "username": "sandyhill",
@@ -2146,14 +2146,14 @@
    "canonicalUsername": "sandyhill",
    "canonicalSite": "Sandy Hill Community Health Centre",
    "mostRecentUsername": "sandyhill",
-   "mostRecentUsernameLastScan": "2026-11-13",
-   "pocAllTime": 1446,
-   "lastScan": "2026-11-13",
+   "mostRecentUsernameLastScan": "2026-11-25",
+   "pocAllTime": 1465,
+   "lastScan": "2026-11-25",
    "usernames": [
     {
      "username": "sandyhill",
-     "poc": 1065,
-     "lastScan": "2026-11-13"
+     "poc": 1084,
+     "lastScan": "2026-11-25"
     },
     {
      "username": "ottawainnercityhealth",
@@ -2262,22 +2262,22 @@
    "dashboardName": "AIDS New Brunswick Series One",
    "dashboardOrganization": "AIDS New Brunswick",
    "dashboardUsername": "aidsnb",
-   "canonicalUsername": "ottawainnercityhealth",
-   "canonicalSite": "Ottawa Inner City Health",
+   "canonicalUsername": "aidsnb",
+   "canonicalSite": "AIDS New Brunswick",
    "mostRecentUsername": "aidsnb",
-   "mostRecentUsernameLastScan": "2026-11-16",
-   "pocAllTime": 80,
-   "lastScan": "2026-11-16",
+   "mostRecentUsernameLastScan": "2026-11-21",
+   "pocAllTime": 82,
+   "lastScan": "2026-11-21",
    "usernames": [
+    {
+     "username": "aidsnb",
+     "poc": 41,
+     "lastScan": "2026-11-21"
+    },
     {
      "username": "ottawainnercityhealth",
      "poc": 41,
      "lastScan": "2025-07-07"
-    },
-    {
-     "username": "aidsnb",
-     "poc": 39,
-     "lastScan": "2026-11-16"
     }
    ]
   },
@@ -2330,14 +2330,14 @@
    "canonicalUsername": "rps",
    "canonicalSite": "Renfrew Paramedic Services",
    "mostRecentUsername": "rps",
-   "mostRecentUsernameLastScan": "2026-10-15",
-   "pocAllTime": 30,
-   "lastScan": "2026-10-15",
+   "mostRecentUsernameLastScan": "2026-11-25",
+   "pocAllTime": 37,
+   "lastScan": "2026-11-25",
    "usernames": [
     {
      "username": "rps",
-     "poc": 30,
-     "lastScan": "2026-10-15"
+     "poc": 37,
+     "lastScan": "2026-11-25"
     }
    ]
   },
@@ -2435,14 +2435,14 @@
    "canonicalUsername": "boylestreet",
    "canonicalSite": "Boyle Street Service Society",
    "mostRecentUsername": "boylestreet",
-   "mostRecentUsernameLastScan": "2026-11-10",
-   "pocAllTime": 25,
-   "lastScan": "2026-11-10",
+   "mostRecentUsernameLastScan": "2026-11-26",
+   "pocAllTime": 31,
+   "lastScan": "2026-11-26",
    "usernames": [
     {
      "username": "boylestreet",
-     "poc": 25,
-     "lastScan": "2026-11-10"
+     "poc": 31,
+     "lastScan": "2026-11-26"
     }
    ]
   }

@@ -5,6 +5,7 @@ import { SectionCard } from './ui.jsx';
 
 export const DEFAULT_TOC = [
   { id: 'metrics', label: 'Network Summary & Analytics' },
+  { id: 'devices', label: 'Spectrometers by Site' },
   { id: 'onboarding', label: 'Informational Onboarding Document' },
   { id: 'csuch', label: 'Picturing the Problem' },
   { id: 'timeline', label: 'Project Background & Timeline' },

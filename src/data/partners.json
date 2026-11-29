@@ -1,8 +1,686 @@
 {
- "lastUpdated": "2026-11-24",
- "plannedDevicesTotal": 28,
- "plannedDevicesNote": "Project plan: 28 spectrometers by Mar 2028; 26 allocated as of 14 Oct 2026 (Cameron Brown), 2 to assign in FY2027-28",
- "source": "Protocol V5 (13 Oct 2026), site agreements, exemption letters, scatr.ca pulls of 13 Oct 2026 (device list) and 16 Nov 2026 (device last scans), partner correspondence",
+ "lastUpdated": "2026-11-29",
+ "plannedDevicesTotal": 29,
+ "plannedDevicesNote": "Project plan: 29 spectrometers by Mar 2028: 28 in the Health Canada agreements and 1 from additional funding, final approval pending. Device register of 27 Nov 2026: 24 built and allocated, 2 in assembly, 2 to be built, 1 approval pending",
+ "source": "Protocol V5 (13 Oct 2026), site agreements, exemption letters, the device register of 27 Nov 2026 (scatr.ca pull of 27 Nov 2026: device list, last logins, last scans), partner correspondence",
+ "deviceRegister": {
+  "title": "Scatr Series One devices: count and location",
+  "asOf": "2026-11-27",
+  "pull": "scatr.ca pull of 27 Nov 2026, 11:15",
+  "document": "HealthCan-UWO/Scatr devices - count and location - 27 Nov 2026",
+  "counts": {
+   "total": 29,
+   "inAgreements": 28,
+   "approvalPending": 1,
+   "builtAllocated": 24,
+   "located": 23,
+   "toConfirm": [
+    14
+   ],
+   "inAssembly": [
+    25,
+    26
+   ],
+   "toBuild": [
+    27,
+    28
+   ],
+   "pending": [
+    29
+   ],
+   "noSite": [
+    27,
+    28,
+    29
+   ],
+   "devicesAllocated": 26,
+   "sitesAllocated": 24,
+   "sitesHolding": 22,
+   "loggedInOnAccount": 26,
+   "noLoginSixMonths": [
+    2,
+    6,
+    16,
+    18,
+    20
+   ]
+  },
+  "twoDeviceSites": [
+   {
+    "partnerKey": "pln",
+    "site": "Positive Living Niagara",
+    "devices": [
+     1,
+     13
+    ]
+   },
+   {
+    "partnerKey": "ensemble",
+    "site": "Ensemble",
+    "devices": [
+     14,
+     17
+    ]
+   }
+  ],
+  "devices": [
+   {
+    "no": 1,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "WCFY6P4Y4GFD",
+    "scatrId": 1,
+    "partnerKey": "pln",
+    "allocatedTo": "Positive Living Niagara",
+    "ofTwo": "1 of 2",
+    "whereNow": "On loan at Sanguen, Kitchener ON",
+    "lastLogin": "25 Nov 2026",
+    "status": "On loan"
+   },
+   {
+    "no": 2,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "77MTFY4YFGFD",
+    "scatrId": 3,
+    "partnerKey": "guelph",
+    "allocatedTo": "Guelph CHC",
+    "ofTwo": null,
+    "whereNow": "At site (Guelph, ON)",
+    "lastLogin": "4 May 2026",
+    "status": "At site"
+   },
+   {
+    "no": 3,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "NN619S6174FD",
+    "scatrId": 4,
+    "partnerKey": "lmps",
+    "allocatedTo": "Lower Mainland Purpose Society",
+    "ofTwo": null,
+    "whereNow": "At site (New Westminster, BC)",
+    "lastLogin": "17 Jun 2026",
+    "status": "At site"
+   },
+   {
+    "no": 4,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "88X7YQ625MFD",
+    "scatrId": 5,
+    "partnerKey": "breakaway",
+    "allocatedTo": "Breakaway",
+    "ofTwo": null,
+    "whereNow": "At site (Toronto, ON)",
+    "lastLogin": "19 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 5,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "MZ9Z78P25MFD",
+    "scatrId": 6,
+    "partnerKey": "sanguen",
+    "allocatedTo": "Sanguen",
+    "ofTwo": null,
+    "whereNow": "At Scatr for repair",
+    "lastLogin": "8 Oct 2026 (at Sanguen)",
+    "status": "Under repair"
+   },
+   {
+    "no": 6,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "M2XWE5PD6RFD",
+    "scatrId": 7,
+    "partnerKey": "hamilton",
+    "allocatedTo": "Hamilton Urban Core",
+    "ofTwo": null,
+    "whereNow": "At site (Hamilton, ON)",
+    "lastLogin": "31 Mar 2025",
+    "status": "At site"
+   },
+   {
+    "no": 7,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "WG5TSW6DJ8FD",
+    "scatrId": 8,
+    "partnerKey": "oich",
+    "allocatedTo": "Ottawa Inner City Health",
+    "ofTwo": null,
+    "whereNow": "At site (Ottawa, ON)",
+    "lastLogin": "26 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 8,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "K8N6986DMRFD",
+    "scatrId": 9,
+    "partnerKey": "western",
+    "allocatedTo": "Western University laboratory",
+    "ofTwo": null,
+    "whereNow": "At site (London, ON)",
+    "lastLogin": "24 Jun 2026",
+    "status": "At site"
+   },
+   {
+    "no": 9,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "RNSR8R6DMWFD",
+    "scatrId": 10,
+    "partnerKey": "rhac",
+    "allocatedTo": "RHAC",
+    "ofTwo": null,
+    "whereNow": "At site (London, ON)",
+    "lastLogin": "26 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 10,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "J6N29H27GMFE",
+    "scatrId": 11,
+    "partnerKey": "sandyhill",
+    "allocatedTo": "Sandy Hill CHC",
+    "ofTwo": null,
+    "whereNow": "At site (Ottawa, ON)",
+    "lastLogin": "25 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 11,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "GWAPGCKM2GFE",
+    "scatrId": 12,
+    "partnerKey": "moyo",
+    "allocatedTo": "Moyo",
+    "ofTwo": null,
+    "whereNow": "At site (Brampton, ON)",
+    "lastLogin": "5 Oct 2026",
+    "status": "At site"
+   },
+   {
+    "no": 12,
+    "fundedUnder": "First phase, 2022-24",
+    "serial": "WBGVJXPMPGFE",
+    "scatrId": 13,
+    "partnerKey": "grey",
+    "allocatedTo": "Grey County",
+    "ofTwo": null,
+    "whereNow": "At site (Owen Sound, ON)",
+    "lastLogin": "11 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 13,
+    "fundedUnder": "Amendment #1, 2024-25",
+    "serial": "T9BHV6NGWMFF",
+    "scatrId": 16,
+    "partnerKey": "pln",
+    "allocatedTo": "Positive Living Niagara",
+    "ofTwo": "2 of 2",
+    "whereNow": "At site (St. Catharines, ON)",
+    "lastLogin": "3 Jul 2026",
+    "status": "At site"
+   },
+   {
+    "no": 14,
+    "fundedUnder": "Amendment #1, 2024-25",
+    "serial": "ANWSBX5GWRFF",
+    "scatrId": 17,
+    "partnerKey": "ensemble",
+    "allocatedTo": "Ensemble",
+    "ofTwo": "2 of 2",
+    "whereNow": "To confirm",
+    "lastLogin": "None at a site",
+    "status": "To confirm"
+   },
+   {
+    "no": 15,
+    "fundedUnder": "Amendment #1, 2024-25",
+    "serial": "GWPF1RNGX8FF",
+    "scatrId": 19,
+    "partnerKey": "aidsnb",
+    "allocatedTo": "AIDS New Brunswick",
+    "ofTwo": null,
+    "whereNow": "At site (Fredericton, NB)",
+    "lastLogin": "21 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 16,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "F4FDTFNGWRFF",
+    "scatrId": 18,
+    "partnerKey": "parn",
+    "allocatedTo": "PARN",
+    "ofTwo": null,
+    "whereNow": "At site (Peterborough, ON)",
+    "lastLogin": "25 Jul 2025",
+    "status": "At site"
+   },
+   {
+    "no": 17,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "P9E4A20S9MFG",
+    "scatrId": 20,
+    "partnerKey": "ensemble",
+    "allocatedTo": "Ensemble",
+    "ofTwo": "1 of 2",
+    "whereNow": "At site (Moncton, NB)",
+    "lastLogin": "3 Aug 2026",
+    "status": "At site"
+   },
+   {
+    "no": 18,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "56KBC7GT14FG",
+    "scatrId": 21,
+    "partnerKey": "cochrane",
+    "allocatedTo": "Cochrane Paramedics",
+    "ofTwo": null,
+    "whereNow": "At site (Timmins, ON)",
+    "lastLogin": "19 Aug 2025",
+    "status": "At site"
+   },
+   {
+    "no": 19,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "7CQDZFGT2GFG",
+    "scatrId": 22,
+    "partnerKey": "renfrew",
+    "allocatedTo": "Renfrew Paramedics",
+    "ofTwo": null,
+    "whereNow": "At site (Renfrew, ON)",
+    "lastLogin": "25 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 20,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "W54DM9GT2GFG",
+    "scatrId": 23,
+    "partnerKey": "nhc",
+    "allocatedTo": "NHC Society",
+    "ofTwo": null,
+    "whereNow": "At site (Truro, NS)",
+    "lastLogin": "30 Jul 2025",
+    "status": "At site"
+   },
+   {
+    "no": 21,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "65Q11N2JT8FG",
+    "scatrId": 24,
+    "partnerKey": "avenueb",
+    "allocatedTo": "Avenue B",
+    "ofTwo": null,
+    "whereNow": "At site (Saint John, NB)",
+    "lastLogin": "26 Aug 2026",
+    "status": "At site"
+   },
+   {
+    "no": 22,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "ATPBJ8JJT8FG",
+    "scatrId": 26,
+    "partnerKey": "tdr",
+    "allocatedTo": "Travail de rue",
+    "ofTwo": null,
+    "whereNow": "At site (Chicoutimi, QC)",
+    "lastLogin": "13 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 23,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "C2Q1MR2JT8FG",
+    "scatrId": 27,
+    "partnerKey": "loft",
+    "allocatedTo": "LOFT",
+    "ofTwo": null,
+    "whereNow": "At site (Newmarket, ON)",
+    "lastLogin": "11 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 24,
+    "fundedUnder": "Second phase, 2025-26",
+    "serial": "DK8ST72JT8FG",
+    "scatrId": 28,
+    "partnerKey": "boyle",
+    "allocatedTo": "Boyle Street",
+    "ofTwo": null,
+    "whereNow": "At site (Edmonton, AB)",
+    "lastLogin": "26 Nov 2026",
+    "status": "At site"
+   },
+   {
+    "no": 25,
+    "fundedUnder": "Second phase, 2026-27",
+    "serial": null,
+    "scatrId": null,
+    "partnerKey": "cmhahp",
+    "allocatedTo": "CMHA Huron Perth",
+    "ofTwo": null,
+    "whereNow": "Scatr, in assembly",
+    "lastLogin": "None",
+    "status": "In assembly"
+   },
+   {
+    "no": 26,
+    "fundedUnder": "Second phase, 2026-27",
+    "serial": null,
+    "scatrId": null,
+    "partnerKey": "bras",
+    "allocatedTo": "BRAS Outaouais",
+    "ofTwo": null,
+    "whereNow": "Scatr, in assembly",
+    "lastLogin": "None",
+    "status": "In assembly"
+   },
+   {
+    "no": 27,
+    "fundedUnder": "Second phase, 2027-28",
+    "serial": null,
+    "scatrId": null,
+    "partnerKey": null,
+    "allocatedTo": "No site yet",
+    "ofTwo": null,
+    "whereNow": "Not built",
+    "lastLogin": "None",
+    "status": "Not built"
+   },
+   {
+    "no": 28,
+    "fundedUnder": "Second phase, 2027-28",
+    "serial": null,
+    "scatrId": null,
+    "partnerKey": null,
+    "allocatedTo": "No site yet",
+    "ofTwo": null,
+    "whereNow": "Not built",
+    "lastLogin": "None",
+    "status": "Not built"
+   },
+   {
+    "no": 29,
+    "fundedUnder": "Additional funding",
+    "serial": null,
+    "scatrId": null,
+    "partnerKey": null,
+    "allocatedTo": "No site yet",
+    "ofTwo": null,
+    "whereNow": "Scatr, in production",
+    "lastLogin": "None",
+    "status": "Approval pending"
+   }
+  ],
+  "alsoOnAccount": [
+   {
+    "serial": "VT73E0MYFCFD",
+    "scatrId": 2,
+    "label": "Scatr demo device",
+    "whereNow": "To confirm (last login LOFT, 10 Jul 2026)",
+    "lastLogin": "10 Jul 2026 (LOFT)",
+    "status": "To confirm"
+   },
+   {
+    "serial": "8JF8TA2JT8FG",
+    "scatrId": 25,
+    "label": "",
+    "whereNow": "To confirm (Scatr's office, 12 Sep 2025)",
+    "lastLogin": "None at a site",
+    "status": "To confirm"
+   }
+  ],
+  "bySite": [
+   {
+    "partnerKey": "western",
+    "site": "Western University",
+    "agreement": "Recipient. First-phase agreement, Appendix A.",
+    "allocated": 1,
+    "devices": [
+     8
+    ],
+    "holds": "Device 8."
+   },
+   {
+    "partnerKey": "rhac",
+    "site": "RHAC",
+    "agreement": "1 Apr 2023. Amendment #1 (12 Dec 2023): second device on loan. One device since Feb 2025.",
+    "allocated": 1,
+    "devices": [
+     9
+    ],
+    "holds": "Device 9."
+   },
+   {
+    "partnerKey": "sandyhill",
+    "site": "Sandy Hill CHC",
+    "agreement": "1 Apr 2023",
+    "allocated": 1,
+    "devices": [
+     10
+    ],
+    "holds": "Device 10."
+   },
+   {
+    "partnerKey": "oich",
+    "site": "Ottawa Inner City Health",
+    "agreement": "1 Apr 2023. Second device (Amendment #1) left in Jul 2025.",
+    "allocated": 1,
+    "devices": [
+     7
+    ],
+    "holds": "Device 7."
+   },
+   {
+    "partnerKey": "lmps",
+    "site": "Lower Mainland Purpose Society",
+    "agreement": "1 Apr 2023",
+    "allocated": 1,
+    "devices": [
+     3
+    ],
+    "holds": "Device 3."
+   },
+   {
+    "partnerKey": "grey",
+    "site": "Grey County",
+    "agreement": "12 Oct 2023",
+    "allocated": 1,
+    "devices": [
+     12
+    ],
+    "holds": "Device 12."
+   },
+   {
+    "partnerKey": "guelph",
+    "site": "Guelph CHC",
+    "agreement": "Copy not located",
+    "allocated": 1,
+    "devices": [
+     2
+    ],
+    "holds": "Device 2."
+   },
+   {
+    "partnerKey": "sanguen",
+    "site": "Sanguen",
+    "agreement": "1 Apr 2023",
+    "allocated": 1,
+    "devices": [
+     5
+    ],
+    "holds": "Device 1, on loan. Device 5 is at Scatr for repair."
+   },
+   {
+    "partnerKey": "moyo",
+    "site": "Moyo",
+    "agreement": "1 Oct 2023",
+    "allocated": 1,
+    "devices": [
+     11
+    ],
+    "holds": "Device 11."
+   },
+   {
+    "partnerKey": "hamilton",
+    "site": "Hamilton Urban Core",
+    "agreement": "Copy not located",
+    "allocated": 1,
+    "devices": [
+     6
+    ],
+    "holds": "Device 6."
+   },
+   {
+    "partnerKey": "pln",
+    "site": "Positive Living Niagara",
+    "agreement": "1 Apr 2023, and Amendment #1: second device \"until June 30, 2025 unless notified otherwise\".",
+    "allocated": 2,
+    "devices": [
+     1,
+     13
+    ],
+    "holds": "Device 13. Device 1 is on loan to Sanguen."
+   },
+   {
+    "partnerKey": "ensemble",
+    "site": "Ensemble",
+    "agreement": "1 Jun 2025: \"two devices and two computers\".",
+    "allocated": 2,
+    "devices": [
+     14,
+     17
+    ],
+    "holds": "Device 17. Device 14 not verified."
+   },
+   {
+    "partnerKey": "cochrane",
+    "site": "Cochrane Paramedics",
+    "agreement": "1 Feb 2025",
+    "allocated": 1,
+    "devices": [
+     18
+    ],
+    "holds": "Device 18."
+   },
+   {
+    "partnerKey": "renfrew",
+    "site": "Renfrew Paramedics",
+    "agreement": "1 Mar 2025",
+    "allocated": 1,
+    "devices": [
+     19
+    ],
+    "holds": "Device 19."
+   },
+   {
+    "partnerKey": "parn",
+    "site": "PARN",
+    "agreement": "1 Jan 2025",
+    "allocated": 1,
+    "devices": [
+     16
+    ],
+    "holds": "Device 16."
+   },
+   {
+    "partnerKey": "tdr",
+    "site": "Travail de rue",
+    "agreement": "1 Apr 2025",
+    "allocated": 1,
+    "devices": [
+     22
+    ],
+    "holds": "Device 22."
+   },
+   {
+    "partnerKey": "nhc",
+    "site": "NHC Society",
+    "agreement": "1 Jan 2025",
+    "allocated": 1,
+    "devices": [
+     20
+    ],
+    "holds": "Device 20."
+   },
+   {
+    "partnerKey": "breakaway",
+    "site": "Breakaway",
+    "agreement": "1 Apr 2025",
+    "allocated": 1,
+    "devices": [
+     4
+    ],
+    "holds": "Device 4."
+   },
+   {
+    "partnerKey": "aidsnb",
+    "site": "AIDS New Brunswick",
+    "agreement": "12 Jun 2025",
+    "allocated": 1,
+    "devices": [
+     15
+    ],
+    "holds": "Device 15."
+   },
+   {
+    "partnerKey": "avenueb",
+    "site": "Avenue B",
+    "agreement": "12 Jun 2025",
+    "allocated": 1,
+    "devices": [
+     21
+    ],
+    "holds": "Device 21."
+   },
+   {
+    "partnerKey": "boyle",
+    "site": "Boyle Street",
+    "agreement": "1 Oct 2025",
+    "allocated": 1,
+    "devices": [
+     24
+    ],
+    "holds": "Device 24."
+   },
+   {
+    "partnerKey": "loft",
+    "site": "LOFT",
+    "agreement": "1 Apr 2026",
+    "allocated": 1,
+    "devices": [
+     23
+    ],
+    "holds": "Device 23."
+   },
+   {
+    "partnerKey": "cmhahp",
+    "site": "CMHA Huron Perth",
+    "agreement": "13 Aug 2026",
+    "allocated": 1,
+    "devices": [
+     25
+    ],
+    "holds": "None yet. Device 25 is in assembly."
+   },
+   {
+    "partnerKey": "bras",
+    "site": "BRAS Outaouais",
+    "agreement": "13 Aug 2026",
+    "allocated": 1,
+    "devices": [
+     26
+    ],
+    "holds": "None yet. Device 26 is in assembly."
+   }
+  ],
+  "notes": [
+   "A device is named by its number in this register and its serial number. The site is the one in the site agreement; scatr.ca registration labels are not used (devices 2 and 11 carry each other's label, and device 23 is still registered to Prairie Harm Reduction).",
+   "Last login is the most recent record of any kind on a device. A scan is counted only when it has a result, so a device's last scan can be earlier than its last login.",
+   "Devices 25 and 26 are in assembly for CMHA Huron Perth and BRAS Outaouais; they appear on scatr.ca once commissioned."
+  ]
+ },
  "partners": [
   {
    "id": 1,
@@ -33,19 +711,23 @@
     "Mass spectrometry confirmation service paused since Jul 2026 (analyst position being recruited)"
    ],
    "reviewNotes": [
-    "Device 17 (ANWSBX5GWRFF) is a Scatr test unit registered to Western; not counted"
+    "ANWSBX5GWRFF (scatr.ca ID 17, registered to Western) is device 14 in the device register, allocated to Ensemble by elimination; its location is to confirm"
    ],
    "exemptionType2": "NA",
    "status": "active",
    "statusNote": "",
    "devices": [
     {
+     "no": 8,
      "deviceId": 9,
      "serial": "K8N6986DMRFD",
      "scatrName": "Western University Series One",
      "lastScan": "2026-06-23",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    8
    ]
   },
   {
@@ -76,7 +758,7 @@
     "Exemption 24-108536-846 (Carepoint, decision 20 Nov 2025) valid to 30 Nov 2026 (renewal due); Executive Director Martin McIntosh is the exemption holder"
    ],
    "reviewNotes": [
-    "Protocol V5 site table entry 12 (\"Extra Unit\", RHAC) is stale: RHAC has scanned on one device (10) since Feb 2025; device 5 went to Breakaway in Aug 2025 — remove at the next amendment",
+    "Protocol V5 site table entry 12 (\"Extra Unit\", RHAC) is stale: RHAC has used one device since Feb 2025 (device 9, RNSR8R6DMWFD); 88X7YQ625MFD went to Breakaway in Aug 2025 (device 4). Remove at the next amendment",
     "Contacts changed 24 Nov 2026 (Cameron Brown): Donovan Wiebe is the contact. His title and a second contact are to confirm"
    ],
    "exemptionType2": "NA",
@@ -84,12 +766,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 9,
      "deviceId": 10,
      "serial": "RNSR8R6DMWFD",
      "scatrName": "Regional HIV/AIDS Connection's Series One",
-     "lastScan": "2026-11-13",
+     "lastScan": "2026-11-26",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    9
    ]
   },
   {
@@ -124,12 +810,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 10,
      "deviceId": 11,
      "serial": "J6N29H27GMFE",
      "scatrName": "Sandy Hill Community Health Centre's Series One",
-     "lastScan": "2026-11-13",
+     "lastScan": "2026-11-25",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    10
    ]
   },
   {
@@ -168,12 +858,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 7,
      "deviceId": 8,
      "serial": "WG5TSW6DJ8FD",
      "scatrName": "Ottawa Inner City Health's Series One",
-     "lastScan": "2026-06-12",
+     "lastScan": "2026-11-26",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    7
    ]
   },
   {
@@ -210,12 +904,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 3,
      "deviceId": 4,
      "serial": "NN619S6174FD",
      "scatrName": "Lower Mainland Purpose Society's Series One",
      "lastScan": "2026-06-17",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    3
    ]
   },
   {
@@ -252,12 +950,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 12,
      "deviceId": 13,
      "serial": "WBGVJXPMPGFE",
      "scatrName": "Grey County's Series One",
      "lastScan": "2026-11-11",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    12
    ]
   },
   {
@@ -295,12 +997,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 2,
      "deviceId": 3,
      "serial": "77MTFY4YFGFD",
      "scatrName": "Moyo Health & Community Services's Series One",
      "lastScan": "2026-02-13",
      "note": "scatr.ca label reads \"Moyo\" — label swap, device is at Guelph (Standard Work §23b)"
     }
+   ],
+   "deviceNos": [
+    2
    ]
   },
   {
@@ -338,20 +1044,25 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 5,
      "deviceId": 6,
      "serial": "MZ9Z78P25MFD",
      "scatrName": "Sanguen Health Centre's Series One",
      "lastScan": "2026-10-08",
-     "note": ""
+     "note": "At Scatr for repair since Oct 2026"
     },
     {
+     "no": 1,
      "deviceId": 1,
      "serial": "WCFY6P4Y4GFD",
      "scatrName": "Positive Living Niagara Series One",
-     "lastScan": "2026-11-15",
+     "lastScan": "2026-11-25",
      "note": "On loan from Positive Living Niagara since 9 Oct 2026",
      "loaner": true
     }
+   ],
+   "deviceNos": [
+    5
    ]
   },
   {
@@ -387,12 +1098,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 11,
      "deviceId": 12,
      "serial": "GWAPGCKM2GFE",
      "scatrName": "Guelph Community Health Centre's Series One",
      "lastScan": "2026-10-05",
      "note": "scatr.ca label reads \"Guelph\" — label swap, device is at Moyo (Standard Work §23b)"
     }
+   ],
+   "deviceNos": [
+    11
    ]
   },
   {
@@ -432,12 +1147,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 6,
      "deviceId": 7,
      "serial": "M2XWE5PD6RFD",
      "scatrName": "Hamilton Urban Core Community Health Centre's Series One",
      "lastScan": "2025-08-27",
      "note": "No scans since Apr 2025; 33 Sanguen loaner scans Aug 2025"
     }
+   ],
+   "deviceNos": [
+    6
    ]
   },
   {
@@ -479,19 +1198,25 @@
    ],
    "devices": [
     {
+     "no": 1,
      "deviceId": 1,
      "serial": "WCFY6P4Y4GFD",
      "scatrName": "Positive Living Niagara Series One",
-     "lastScan": "2026-11-15",
+     "lastScan": "2026-11-25",
      "note": "On loan to Sanguen Health Centre since 9 Oct 2026"
     },
     {
+     "no": 13,
      "deviceId": 16,
      "serial": "T9BHV6NGWMFF",
      "scatrName": "Positive Living Niagara Mobile Series One",
      "lastScan": "2026-07-03",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    1,
+    13
    ]
   },
   {
@@ -510,8 +1235,9 @@
    "additionalContact": "Josue Goguen",
    "email2": "jgoguen@ensemblegm.ca",
    "phone2": "506-227-6416",
-   "devicesAssigned": 1,
+   "devicesAssigned": 2,
    "deviceIds": [
+    17,
     20
    ],
    "exemptionType1": "Non-Mobile",
@@ -521,19 +1247,34 @@
     "Provincial fixed exemption valid to 30 Sep 2026 (renewal status to confirm)"
    ],
    "reviewNotes": [
-    "Devices corrected from 2 to 1 (Standard Work §23: the second serial was AIDS New Brunswick's); mobile exemption shown as pending in Mar 2026 — status to confirm"
+    "Devices restored to 2 on 29 Nov 2026: the site agreement of 1 Jun 2025 gives two devices and two computers (devices 14 and 17 in the device register); device 14 is to confirm",
+    "Mobile exemption shown as pending in Mar 2026 — status to confirm"
    ],
    "exemptionType2": "NA",
    "status": "active",
    "statusNote": "",
    "devices": [
     {
+     "no": 14,
+     "deviceId": 17,
+     "serial": "ANWSBX5GWRFF",
+     "scatrName": "Scatr Series One",
+     "lastScan": null,
+     "note": "Second device under the site agreement of 1 Jun 2025. Location to confirm.",
+     "toConfirm": true
+    },
+    {
+     "no": 17,
      "deviceId": 20,
      "serial": "P9E4A20S9MFG",
      "scatrName": "Ensemble Moncton Series One",
      "lastScan": "2026-08-03",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    14,
+    17
    ]
   },
   {
@@ -564,7 +1305,8 @@
    ],
    "exemptionType2": "NA",
    "reviewNotes": [],
-   "devices": []
+   "devices": [],
+   "deviceNos": []
   },
   {
    "id": 14,
@@ -600,12 +1342,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 18,
      "deviceId": 21,
      "serial": "56KBC7GT14FG",
      "scatrName": "Cochrane District Services Board Series One",
      "lastScan": "2025-06-24",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    18
    ]
   },
   {
@@ -645,12 +1391,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 19,
      "deviceId": 22,
      "serial": "7CQDZFGT2GFG",
      "scatrName": "Renfrew Paramedic Service Series One",
-     "lastScan": "2026-10-15",
+     "lastScan": "2026-11-25",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    19
    ]
   },
   {
@@ -685,12 +1435,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 16,
      "deviceId": 18,
      "serial": "F4FDTFNGWRFF",
      "scatrName": "Peterborough AIDS Resource Network Series One",
      "lastScan": "2025-07-25",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    16
    ]
   },
   {
@@ -725,12 +1479,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 22,
      "deviceId": 26,
      "serial": "ATPBJ8JJT8FG",
      "scatrName": "Travail de rue Chicoutimi Series One",
      "lastScan": "2026-11-13",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    22
    ]
   },
   {
@@ -766,12 +1524,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 20,
      "deviceId": 23,
      "serial": "W54DM9GT2GFG",
      "scatrName": "Northern Healthy Connections Society Series One",
      "lastScan": "2025-07-30",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    20
    ]
   },
   {
@@ -806,12 +1568,16 @@
    "reviewNotes": [],
    "devices": [
     {
+     "no": 4,
      "deviceId": 5,
      "serial": "88X7YQ625MFD",
      "scatrName": "Breakaway Series One",
-     "lastScan": "2026-11-12",
+     "lastScan": "2026-11-19",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    4
    ]
   },
   {
@@ -853,12 +1619,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 15,
      "deviceId": 19,
      "serial": "GWPF1RNGX8FF",
      "scatrName": "AIDS New Brunswick Series One",
-     "lastScan": "2026-11-16",
+     "lastScan": "2026-11-21",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    15
    ]
   },
   {
@@ -895,12 +1665,16 @@
    ],
    "devices": [
     {
+     "no": 21,
      "deviceId": 24,
      "serial": "65Q11N2JT8FG",
      "scatrName": "Avenue B Series One",
      "lastScan": "2026-08-26",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    21
    ]
   },
   {
@@ -940,12 +1714,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 24,
      "deviceId": 28,
      "serial": "DK8ST72JT8FG",
      "scatrName": "Boyle Street Community Services Series One",
-     "lastScan": "2026-11-10",
+     "lastScan": "2026-11-26",
      "note": ""
     }
+   ],
+   "deviceNos": [
+    24
    ]
   },
   {
@@ -984,12 +1762,16 @@
    "statusNote": "",
    "devices": [
     {
+     "no": 23,
      "deviceId": 27,
      "serial": "C2Q1MR2JT8FG",
      "scatrName": "Prairie Harm Reduction Series One",
      "lastScan": "2026-10-29",
      "note": "Previously Prairie Harm Reduction; at LOFT since Aug 2026"
     }
+   ],
+   "deviceNos": [
+    23
    ]
   },
   {
@@ -1022,7 +1804,10 @@
    ],
    "exemptionType2": "NA",
    "reviewNotes": [],
-   "devices": []
+   "devices": [],
+   "deviceNos": [
+    25
+   ]
   },
   {
    "id": 25,
@@ -1055,7 +1840,10 @@
    "notes": [
     "Finance: Robin Corallo, Accounting and Financial Reporting Coordinator, robin.corallo@lebras.qc.ca, 819-770-1909"
    ],
-   "devices": []
+   "devices": [],
+   "deviceNos": [
+    26
+   ]
   },
   {
    "id": 26,
@@ -1086,27 +1874,8 @@
    ],
    "exemptionType2": "NA",
    "reviewNotes": [],
-   "devices": []
+   "devices": [],
+   "deviceNos": []
   }
- ],
- "deviceNotes": {
-  "allocatedUnplaced": [
-   {
-    "deviceId": 2,
-    "serial": "VT73E0MYFCFD",
-    "spectrometerSerial": "WP-01136",
-    "note": "Project unit in hand, not at a site: lent to LOFT for the 10 Jul 2026 Health Canada inspection and registered to LOFT on scatr.ca under the name \"Scatr Demo Unit\"; earlier scans by Western (Oct–Nov 2024) and Positive Living Niagara (Sep 2024). Placement to confirm."
-   }
-  ],
-  "excludedDevices": [
-   {
-    "deviceId": 17,
-    "serial": "ANWSBX5GWRFF",
-    "spectrometerSerial": "WP-01996",
-    "note": "Scatr test unit registered to Western (scans Jun 2025 only); outside the 28-instrument allotment (Standard Work §23)"
-   }
-  ],
-  "beingBuilt": "CMHA Huron Perth and BRAS Outaouais instruments are being built (14 Oct 2026); they count as allocated and appear on scatr.ca once commissioned",
-  "source": "scatr.ca allDeviceData 13 Oct 2026: site = registered customer username, with the Guelph/Moyo label swap corrected and device 27 assigned to LOFT by its scans since Aug 2026"
- }
+ ]
 }

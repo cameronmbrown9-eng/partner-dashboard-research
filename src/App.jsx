@@ -4,7 +4,7 @@ import L from 'leaflet';
 
 import { SectionCard, SkipLink, DataStamp, StatusBadge, SparkBars, fmtDate, fmtMonth } from './shared/ui.jsx';
 import { ALL_PARTNERS, LISTED_PARTNERS, METRICS, EXEMPTIONS, partnersMeta, networkStats, trainingSummary, exemptionSummary, daysUntil, metricsFor, hasMobile, hasFixed, PWLLE_TRAINING_SESSIONS, trainingMeta } from './shared/data.js';
-import { NewsFeed, DocumentsSection, RelatedLinks, NetworkSummary, PwlleTrainingSessions, MapSection, ContactsSection } from './shared/sections.jsx';
+import { NewsFeed, DocumentsSection, RelatedLinks, NetworkSummary, DeviceRegisterSection, PwlleTrainingSessions, MapSection, ContactsSection } from './shared/sections.jsx';
 import { PdfCard, ProjectPublications, BackToTop, AnnouncementBanner, TableOfContents, ProjectCountdown, ProjectTimeline } from './shared/common.jsx';
 import siteNotesJson from './data/site_notes.json';
 
@@ -214,14 +214,14 @@ const PerformanceReport = () => {
     { label: 'Point-of-care scans at partner sites, all time', value: t.pocAllTime.toLocaleString(), icon: <Activity size={20} className="text-purple-600" aria-hidden="true" />, desc: `Since Mar 2023 · ${t.pocPhase2SinceJun27_2024.toLocaleString()} in Phase 2 (from 27 Jun 2024) · ${(t.labScansAllTime || 0).toLocaleString()} laboratory scans at Western not included` },
     { label: `Scans this fiscal year (${fyNow})`, value: t.pocFiscalYearToDate.toLocaleString(), icon: <BarChart3 size={20} className="text-indigo-600" aria-hidden="true" />, desc: `${t.pocLast12Months.toLocaleString()} in the last 12 months · ${t.sitesWithPocLast12Months} sites scanning` },
     { label: 'Partner organizations (signed)', value: stats.signedPartners, icon: <Building2 size={20} className="text-green-600" aria-hidden="true" />, desc: `${stats.activeSites - 1} operating · ${stats.plannedSites} installing Dec 2026 · ${stats.onboarding} onboarding` },
-    { label: 'Spectrometers', value: `${stats.deployedDevices} / ${stats.allocatedDevices}`, icon: <Zap size={20} className="text-blue-600" aria-hidden="true" />, desc: `deployed / allocated · plan ${stats.plannedDevicesTotal} by Mar 2028` },
+    { label: 'Spectrometers', value: `${stats.deployedDevices} / ${stats.plannedDevicesTotal}`, icon: <Zap size={20} className="text-blue-600" aria-hidden="true" />, desc: `built and allocated / planned by Mar 2028 · ${stats.inAssemblyDevices} in assembly · ${stats.toBuildDevices} to be built · ${stats.approvalPendingDevices} approval pending` },
     { label: 'Provinces', value: stats.provinces.length, icon: <Globe size={20} className="text-indigo-600" aria-hidden="true" />, desc: stats.provinces.join(', ') },
     { label: 'PWLLE trained (unique)', value: tr.uniquePwlle, icon: <GraduationCap size={20} className="text-orange-600" aria-hidden="true" />, desc: `${tr.attendants} attendances across ${tr.sessionsComplete} sessions · last ${fmtDate(PWLLE_TRAINING_SESSIONS.filter((s) => s.status === 'Complete').map((s) => s.scheduledDate).sort().slice(-1)[0])}` },
     { label: 'Active exemptions on file', value: ex.active.length, icon: <CheckCircle size={20} className="text-green-600" aria-hidden="true" />, desc: `${ex.sitesWithActive.size} sites · ${ex.expiringSoon.length} expiring within 90 days · ${ex.pending.length} pending · ${ex.toConfirm.length} to confirm` },
     { label: 'Peer-reviewed publications', value: '1', icon: <BookOpen size={20} className="text-purple-600" aria-hidden="true" />, desc: 'Harm Reduction Journal, Feb 2026; a second manuscript in revision' },
   ];
   return (
-    <SectionCard id="performance" icon={BarChart3} title="Performance Report" subtitle={`Computed from the 13 Oct 2026 data pull · fiscal year ${fyNow} in progress`} expanded={isExpanded} onToggle={() => setIsExpanded(!isExpanded)}>
+    <SectionCard id="performance" icon={BarChart3} title="Performance Report" subtitle={`Computed from the data pull of ${fmtDate(METRICS.dataAsOf)} · fiscal year ${fyNow} in progress`} expanded={isExpanded} onToggle={() => setIsExpanded(!isExpanded)}>
       <div className="p-6 bg-gradient-to-br from-white to-purple-50 space-y-8">
         <div>
           <h3 className="font-bold text-lg text-purple-900 mb-4 flex items-center gap-2"><Target size={18} aria-hidden="true" />Key figures</h3>
@@ -353,6 +353,7 @@ const RESEARCH_TOC = [
   { id: 'site-notes', label: 'Site Notes & Action Items' },
   { id: 'news', label: 'News & Updates' },
   { id: 'metrics', label: 'Network Summary & Analytics' },
+  { id: 'devices', label: 'Device Register: Count and Location' },
   { id: 'map', label: 'Interactive Map View of Partner Sites' },
   { id: 'table', label: 'Complete Partner Data' },
   { id: 'pwlle-sessions', label: 'PWLLE Training Sessions' },
@@ -404,7 +405,7 @@ const ResearchDashboard = () => {
               <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 {[
                   [stats.signedPartners, 'Partner organizations'],
-                  [stats.deployedDevices, 'Spectrometers deployed'],
+                  [stats.deployedDevices, 'Spectrometers built and allocated'],
                   [METRICS.totals.pocFiscalYearToDate.toLocaleString(), `Point-of-care scans ${METRICS.fiscalYearNow}`],
                   [METRICS.totals.pocAllTime.toLocaleString(), 'Point-of-care scans all time'],
                 ].map(([v, l]) => (
@@ -421,7 +422,7 @@ const ResearchDashboard = () => {
         <div className="px-6 pt-6">
           <section aria-labelledby="overview-h" className="bg-gradient-to-br from-purple-50 to-white p-6 rounded-2xl shadow-lg border-2 border-purple-200">
             <h2 id="overview-h" className="text-3xl font-bold text-purple-900 mb-4">Overview</h2>
-            <p className="text-gray-800 leading-relaxed">As of <strong>{todayFormatted}</strong>: {stats.signedPartners} partner organizations under signed agreements in {stats.provinces.length} provinces; {stats.deployedDevices} spectrometers deployed at {stats.activeSites - 1} partner sites plus Western's laboratory; {stats.plannedSites} further installs scheduled for December 2026 and {stats.onboarding} organization onboarding. Point-of-care scans at partner sites: {METRICS.totals.pocAllTime.toLocaleString()} since Mar 2023, {METRICS.totals.pocFiscalYearToDate.toLocaleString()} in {METRICS.fiscalYearNow} (definitions in the Network Summary).</p>
+            <p className="text-gray-800 leading-relaxed">As of <strong>{todayFormatted}</strong>: {stats.signedPartners} partner organizations under signed agreements in {stats.provinces.length} provinces; {stats.deployedDevices} of {stats.plannedDevicesTotal} planned spectrometers built and allocated, to {stats.activeSites - 1} partner sites and Western's laboratory; {stats.inAssemblyDevices} in assembly for the {stats.plannedSites} installs scheduled for December 2026, {stats.toBuildDevices} to be built and {stats.approvalPendingDevices} pending approval; {stats.onboarding} organization onboarding. Point-of-care scans at partner sites: {METRICS.totals.pocAllTime.toLocaleString()} since Mar 2023, {METRICS.totals.pocFiscalYearToDate.toLocaleString()} in {METRICS.fiscalYearNow} (definitions in the Network Summary).</p>
             <DataStamp metrics={METRICS} partners={partnersMeta} className="mt-3" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
               <div className="bg-white p-4 rounded-xl border border-purple-200">
@@ -455,6 +456,7 @@ const ResearchDashboard = () => {
           <SiteNotes />
           <NewsFeed expandedDefault />
           <NetworkSummary expandedDefault />
+          <DeviceRegisterSection expandedDefault showMetrics title="Device Register: Count and Location" />
           <MapSection expandedDefault showMetrics />
           <ContactsSection expandedDefault showMetrics title="Complete Partner Data" />
           <PwlleTrainingSessions expandedDefault />

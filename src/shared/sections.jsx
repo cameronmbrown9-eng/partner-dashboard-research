@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Tooltip, useMap } from 'react-leaflet';
 import { MapPin, List, Users, ChevronDown, ChevronUp, CheckCircle, Clock, FileText, Download, ExternalLink, RotateCcw, Printer, Newspaper, Activity, Building2, Smartphone, Globe, Zap, Search } from 'lucide-react';
 import { SectionCard, StatusBadge, STATUS_META, statusMarkerIcon, fmtDate, fmtMonth, SparkBars, DataStamp } from './ui.jsx';
-import { LISTED_PARTNERS, ACTIVE_PARTNERS, NEWS_UPDATES, PWLLE_TRAINING_SESSIONS, DOCUMENT_GROUPS, LINKS, METRICS, partnersMeta, networkStats, sitesByProvince, metricsFor } from './data.js';
+import { LISTED_PARTNERS, ACTIVE_PARTNERS, NEWS_UPDATES, PWLLE_TRAINING_SESSIONS, DOCUMENT_GROUPS, LINKS, METRICS, DEVICE_REGISTER, partnersMeta, networkStats, sitesByProvince, metricsFor } from './data.js';
 
 // ─── News ────────────────────────────────────────────────────────────────────
 const TAG_CLS = { Regulatory: 'bg-red-100 text-red-800', Research: 'bg-blue-100 text-blue-800', Training: 'bg-teal-100 text-teal-800', Network: 'bg-purple-100 text-purple-800' };
@@ -116,8 +116,10 @@ export const SiteDetails = ({ site, showMetrics = false }) => {
       <div><span className="font-semibold">Address:</span> {site.address}, {site.city}, {site.prov}{site.postal ? ` ${site.postal}` : ''}</div>
       {site.primaryContact && <div><span className="font-semibold">Primary contact:</span> {site.primaryContact}{site.email1 && <> · <a className="text-purple-700 underline" href={`mailto:${site.email1}`}>{site.email1}</a></>}{site.phone1 && <> · {site.phone1}</>}</div>}
       {site.additionalContact && <div><span className="font-semibold">Additional contact:</span> {site.additionalContact}{site.email2 && <> · <a className="text-purple-700 underline" href={`mailto:${site.email2}`}>{site.email2}</a></>}{site.phone2 && <> · {site.phone2}</>}</div>}
-      <div><span className="font-semibold">Devices:</span> {site.devicesAssigned}{site.devices?.length > 0 && (
-        <ul className="list-disc ml-5">{site.devices.map((d) => <li key={d.deviceId}><span className="font-mono">{d.serial}</span> (scatr device {d.deviceId}){d.lastScan ? ` · last scan ${fmtDate(d.lastScan)}` : ''}{d.note ? ` · ${d.note}` : ''}</li>)}</ul>
+      <div><span className="font-semibold">Devices:</span> {site.devicesAssigned}{!(site.devices?.length > 0) && site.deviceNos?.length > 0 && ` (device ${site.deviceNos.join(', ')}, in assembly)`}{site.devices?.length > 0 && (
+        <ul className="list-disc ml-5">{site.devices.map((d) => (
+          <li key={d.deviceId}>{d.no ? <span className="font-semibold">Device {d.no}: </span> : null}{d.toConfirm && !showMetrics ? 'second device under the site agreement' : <><span className="font-mono">{d.serial}</span>{showMetrics ? ` (scatr.ca ID ${d.deviceId})` : ''}{d.lastScan ? ` · last scan ${fmtDate(d.lastScan)}` : ''}{d.note ? ` · ${d.note}` : ''}</>}</li>
+        ))}</ul>
       )}</div>
       <div><span className="font-semibold">Exemption type:</span> {site.exemptionType1}{site.exemptionType2 && site.exemptionType2 !== 'NA' ? ` + ${site.exemptionType2}` : ''}</div>
       {showMetrics && m && <div><span className="font-semibold">Point-of-care scans:</span> {m.pocAllTime.toLocaleString()} all time · {m.pocFiscalYearToDate} this fiscal year · last scan {fmtDate(m.lastScan)}</div>}
@@ -219,7 +221,7 @@ export const PartnerTable = ({ sites = LISTED_PARTNERS, showMetrics = false }) =
                   <tr className={`${open ? 'bg-purple-100' : base} hover:bg-purple-100 transition-colors ${site.status !== 'active' ? 'text-gray-600' : ''}`}>
                     <td className="border border-purple-200 p-2 font-bold text-purple-900">
                       <button type="button" onClick={() => toggle(site.id)} aria-expanded={open} aria-controls={`site-detail-${site.id}`} className="text-left w-full flex items-start gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded">
-                        {open ? <ChevronUp size={14} className="mt-1 flex-shrink-0" aria-hidden="true" /> : <ChevronDown size={14} className="mt-1 flex-shrink-0" aria-hidden="true" />}<span>{site.nameOrganization}</span>
+                        {open ? <ChevronUp size={14} className="mt-1 flex-shrink-0" aria-hidden="true" /> : <ChevronDown size={14} className="mt-1 flex-shrink-0" aria-hidden="true" />}<span>{site.nameOrganization}<DeviceCountBadge n={site.devicesAssigned} /></span>
                       </button>
                     </td>
                     <td className="border border-purple-200 p-2"><StatusBadge status={site.status} /></td>
@@ -235,7 +237,7 @@ export const PartnerTable = ({ sites = LISTED_PARTNERS, showMetrics = false }) =
                     <td className="border border-purple-200 p-2 font-bold text-center">{site.devicesAssigned}</td>
                     <td className="border border-purple-200 p-2">{site.exemptionType1}</td>
                     <td className="border border-purple-200 p-2">{site.exemptionType2 === 'NA' ? '' : site.exemptionType2}</td>
-                    {showMetrics && <td className="border border-purple-200 p-2 font-mono text-xs">{(site.devices || []).filter((d) => !d.loaner).map((d) => d.serial).join(', ') || '—'}</td>}
+                    {showMetrics && <td className="border border-purple-200 p-2 font-mono text-xs">{(site.devices || []).filter((d) => !d.loaner).map((d) => `${d.serial}${d.toConfirm ? ' (to confirm)' : ''}`).join(', ') || '—'}</td>}
                     {showMetrics && <td className="border border-purple-200 p-2 whitespace-nowrap">{m ? fmtDate(m.lastScan) : '—'}</td>}
                   </tr>
                   {open && (
@@ -357,21 +359,22 @@ const ProvinceTiles = ({ byProv, devicesByProv }) => {
   );
 };
 
-/** One slot per planned instrument: deployed, allocated for installation, or still to be assigned. */
-const DeviceSlots = ({ deployed, allocated, total }) => {
+/** One slot per planned instrument: built and allocated, in assembly, to be built, or pending approval. */
+const DeviceSlots = ({ built, assembly, toBuild, pending, total }) => {
   const mounted = useMounted();
-  const toAssign = Math.max(0, total - allocated), pending = Math.max(0, allocated - deployed);
+  const slot = (i) => (i < built ? 'bg-indigo-600' : i < built + assembly ? 'bg-indigo-300' : i < built + assembly + toBuild ? 'bg-white border border-indigo-300' : 'bg-white border border-dashed border-gray-400');
   return (
     <div>
-      <div className="flex flex-wrap gap-1 mt-3" role="img" aria-label={`${deployed} of ${total} spectrometers deployed, ${pending} allocated but not yet in service, ${toAssign} to be assigned`}>
+      <div className="flex flex-wrap gap-1 mt-3" role="img" aria-label={`${built} of ${total} spectrometers built and allocated, ${assembly} in assembly, ${toBuild} to be built, ${pending} pending approval`}>
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`h-5 w-2.5 rounded-sm transition-all duration-500 ${i < deployed ? 'bg-indigo-600' : i < allocated ? 'bg-indigo-300' : 'bg-white border border-indigo-200'}`} style={{ transitionDelay: `${i * 25}ms`, opacity: mounted ? 1 : 0, transform: mounted ? 'none' : 'translateY(6px)' }} />
+          <span key={i} className={`h-5 w-2.5 rounded-sm transition-all duration-500 ${slot(i)}`} style={{ transitionDelay: `${i * 25}ms`, opacity: mounted ? 1 : 0, transform: mounted ? 'none' : 'translateY(6px)' }} />
         ))}
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600 mt-2">
-        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-600" aria-hidden="true"></span>{deployed} deployed</span>
-        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-300" aria-hidden="true"></span>{pending} allocated, not yet in service</span>
-        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-white border border-indigo-200" aria-hidden="true"></span>{toAssign} to be assigned</span>
+        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-600" aria-hidden="true"></span>{built} built and allocated</span>
+        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-300" aria-hidden="true"></span>{assembly} in assembly</span>
+        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-white border border-indigo-300" aria-hidden="true"></span>{toBuild} to be built</span>
+        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-white border border-dashed border-gray-400" aria-hidden="true"></span>{pending} approval pending</span>
       </div>
     </div>
   );
@@ -512,9 +515,11 @@ const DefinitionsTable = ({ stats, t, firstPocMonth }) => {
     ['Installing', 'Agreement signed, instrument being built, installation booked.', '', `${installing.length}${installing.length ? ` (${names(installing)})` : ''}`],
     ['Onboarding', 'In discussion with the project; agreement not yet signed.', 'Not included in any count above.', `${onboarding.length}${onboarding.length ? ` (${names(onboarding)})` : ''}`],
     ['Closed', 'A former site that no longer operates; its unit was returned and redeployed within the network.', 'Not counted anywhere.', `${closed.length}`],
-    ['Deployed spectrometer', "An instrument in service at an operating site, Western's laboratory unit included. A unit on loan to another site counts once, for its owner.", "The manufacturer's own test unit.", `${stats.deployedDevices}`],
-    ['Allocated, not yet in service', 'Units being built for installing sites, plus any project unit in hand awaiting placement.', '', `${stats.allocatedDevices - stats.deployedDevices}`],
-    ['To be assigned', `Slots left in the ${stats.plannedDevicesTotal}-instrument plan.`, '', `${stats.devicesToAssign}`],
+    ['Planned spectrometers', `The ${(DEVICE_REGISTER.counts || {}).inAgreements} in the Health Canada agreements, plus ${(DEVICE_REGISTER.counts || {}).approvalPending} from additional funding that is pending final approval. Each has a number in the device register.`, '', `${stats.plannedDevicesTotal}`],
+    ['Built and allocated', "A spectrometer that is built and allocated to a site under its agreement, Western's laboratory unit included. A unit on loan to another site, or away for repair, counts once, for the site it is allocated to.", '', `${stats.deployedDevices}`],
+    ['In assembly', 'Units being built for the installing sites.', '', `${stats.inAssemblyDevices}`],
+    ['To be built', 'Units in the agreements that are not built yet and have no site yet.', '', `${stats.toBuildDevices}`],
+    ['Approval pending', 'The unit from the additional funding. It has no site yet.', '', `${stats.approvalPendingDevices}`],
     ['Point-of-care scan', "A scan made under a partner site's account for which the instrument recorded a result.", "Calibration and other scans with no recorded result; scans under Western's account (next row); the admin and testing accounts.", `${t.pocAllTime.toLocaleString()} since ${since}; ${t.pocFiscalYearToDate.toLocaleString()} this fiscal year`],
     ['Laboratory scan', "A scan on Western's own unit of a sample surrendered for confirmation, paired with HPLC–MS analysis.", `Checks Western ran on units before they shipped (${(t.preShipmentChecks || 0).toLocaleString()}, not shown anywhere).`, `${(t.labScansAllTime || 0).toLocaleString()}`],
     ['Data currency', 'Scan figures come from a data pull, not a live feed. "Most recent scan" is the latest partner-site scan in that pull.', '', `Pull of ${fmtDate(METRICS.dataAsOf)}`],
@@ -595,9 +600,9 @@ export const NetworkSummary = ({ id = 'metrics', expandedDefault = false }) => {
             aside={<div className="text-right"><SparkBars series={growth} color="#a78bfa" label="Sites starting to scan, by year" /><div className="text-[10px] text-gray-500 mt-1">sites starting to scan {years[0]}–{years[years.length - 1]}</div></div>}>
             <div className="text-xs text-gray-500 mt-2">{stats.activeSites - 1} operating sites · {stats.plannedSites} installing Dec 2026 · plus Western's laboratory{stats.onboarding > 0 && <> · {stats.onboarding} onboarding</>}</div>
           </KpiTile>
-          <KpiTile icon={Zap} tone="indigo" value={<CountUp value={stats.deployedDevices} />} unit="deployed" label={`${stats.allocatedDevices} allocated of ${stats.plannedDevicesTotal} planned spectrometers`}
-            aside={<div className="text-right"><div className="text-2xl font-black text-indigo-600 leading-none">{Math.round((stats.allocatedDevices / stats.plannedDevicesTotal) * 100)}%</div><div className="text-[10px] text-gray-500 mt-1">of the plan allocated</div></div>}>
-            <DeviceSlots deployed={stats.deployedDevices} allocated={stats.allocatedDevices} total={stats.plannedDevicesTotal} />
+          <KpiTile icon={Zap} tone="indigo" value={<CountUp value={stats.deployedDevices} />} unit="built and allocated" label={`of ${stats.plannedDevicesTotal} planned spectrometers`}
+            aside={<div className="text-right"><div className="text-2xl font-black text-indigo-600 leading-none">{stats.allocatedDevices}</div><div className="text-[10px] text-gray-500 mt-1">of {stats.plannedDevicesTotal} allocated to a site</div></div>}>
+            <DeviceSlots built={stats.deployedDevices} assembly={stats.inAssemblyDevices} toBuild={stats.toBuildDevices} pending={stats.approvalPendingDevices} total={stats.plannedDevicesTotal} />
           </KpiTile>
           <KpiTile icon={Globe} tone="emerald" value={<CountUp value={stats.provinces.length} />} unit="of 13" label="Provinces and territories with partner sites"
             aside={<div className="text-right"><div className="text-2xl font-black text-emerald-600 leading-none"><CountUp value={stats.cities} /></div><div className="text-[10px] text-gray-500 mt-1">cities and towns</div></div>}>
@@ -760,6 +765,124 @@ export const PwlleTrainingSessions = ({ id = 'pwlle-sessions', expandedDefault =
                 <tr className="bg-purple-100 font-bold"><td colSpan="7" className="border border-purple-300 p-3 text-right text-purple-900">Totals:</td><td className="border border-purple-300 p-3 text-center text-purple-900">{totalAttendants}</td><td className="border border-purple-300 p-3 text-center text-purple-900">{totalUnique}</td><td className="border border-purple-300 p-3 text-right text-purple-900">${stipendsCommitted.toLocaleString()}</td><td className="border border-purple-300 p-3 text-xs text-purple-900">{S.length} sessions</td></tr>
               </tbody>
             </table>
+          </div>
+        )}
+      </div>
+    </SectionCard>
+  );
+};
+
+// ─── Device register (one row per planned spectrometer) ──────────────────────
+const DEVICE_STATUS_CLS = {
+  'At site': 'bg-emerald-100 text-emerald-800', 'On loan': 'bg-orange-100 text-orange-800', 'Under repair': 'bg-orange-100 text-orange-800', 'To confirm': 'bg-red-100 text-red-800',
+  'In assembly': 'bg-sky-100 text-sky-800', 'Not built': 'bg-gray-200 text-gray-700', 'Approval pending': 'bg-gray-200 text-gray-700',
+};
+const BUILD_LABEL = { 'In assembly': 'In assembly', 'Not built': 'To be built', 'Approval pending': 'Approval pending' };
+const joinNums = (a = []) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+const numRange = (a = []) => (a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? `${a[0]} to ${a[a.length - 1]}` : joinNums(a));
+/** "×1" / "×2" beside a site name: the number of spectrometers allocated to the site. Two-device sites are highlighted. */
+export const DeviceCountBadge = ({ n }) => (Number(n) > 0 ? <span className={`ml-1.5 inline-block px-1.5 rounded text-[11px] font-black align-middle whitespace-nowrap ${Number(n) > 1 ? 'bg-yellow-300 text-red-700 border border-yellow-500' : 'bg-purple-100 text-purple-700'}`} title={`${n} spectrometer${Number(n) === 1 ? '' : 's'} allocated`}>×{n}</span> : null);
+
+export const DeviceRegisterSection = ({ id = 'devices', expandedDefault = false, showMetrics = false, title = 'Spectrometers by Site' }) => {
+  const [open, setOpen] = useState(expandedDefault);
+  const reg = DEVICE_REGISTER; const c = reg.counts || {};
+  const byKey = Object.fromEntries((partnersMeta.partners || []).map((p) => [p.key, p]));
+  const byNo = Object.fromEntries(reg.devices.map((d) => [d.no, d]));
+  const builtNos = reg.devices.filter((d) => !BUILD_LABEL[d.status]).map((d) => d.no);
+  const tiles = [
+    [c.total, `planned: ${c.inAgreements} in the agreements, ${c.approvalPending} pending approval`, 'bg-indigo-50 border-indigo-200 text-indigo-900'],
+    [c.builtAllocated, `built and allocated (devices ${numRange(builtNos)})${showMetrics ? `: ${c.located} located, device ${joinNums(c.toConfirm)} to confirm` : ''}`, 'bg-emerald-50 border-emerald-200 text-emerald-900'],
+    [(c.inAssembly || []).length, `in assembly (devices ${joinNums(c.inAssembly)})`, 'bg-sky-50 border-sky-200 text-sky-900'],
+    [(c.toBuild || []).length, `to be built (devices ${joinNums(c.toBuild)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
+    [(c.pending || []).length, `approval pending (device ${joinNums(c.pending)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
+  ];
+  const th = 'border border-purple-300 p-2 text-left font-bold';
+  const td = 'border border-purple-200 p-2 align-top';
+  return (
+    <SectionCard id={id} icon={Zap} title={title} subtitle={`${c.total} spectrometers, numbered 1 to ${c.total} · device register of ${fmtDate(reg.asOf)}`} expanded={open} onToggle={() => setOpen(!open)}>
+      <div className="p-6 bg-gradient-to-br from-white to-purple-50 space-y-5">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+          {tiles.map(([n, label, cls]) => (
+            <div key={label} className={`rounded-xl border-2 px-3 py-3 text-center ${cls}`}><div className="text-3xl font-black leading-none">{n}</div><div className="text-xs mt-1.5 leading-snug">{label}</div></div>
+          ))}
+        </div>
+        <div className="bg-yellow-300 border-2 border-yellow-500 rounded-lg px-4 py-2 text-sm font-bold text-gray-900" role="note">
+          <span className="text-red-700">SITES WITH 2 SPECTROMETERS IN THEIR AGREEMENT: </span>{(reg.twoDeviceSites || []).map((x) => `${x.site} (devices ${joinNums(x.devices)})`).join(' and ')}.
+        </div>
+        <div className="overflow-x-auto rounded-xl shadow border-2 border-purple-200">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">Spectrometers allocated to each site, with their numbers in the device register</caption>
+            <thead>
+              <tr className="bg-purple-800 text-white">
+                {['Site', 'Prov', 'Spectrometers'].concat(showMetrics ? ['Serial number(s)', 'Site agreement', 'Holds today'] : ['Status']).map((h) => <th key={h} scope="col" className={th}>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {(reg.bySite || []).map((b, idx) => {
+                const p = byKey[b.partnerKey] || {}; const two = b.allocated > 1;
+                return (
+                  <tr key={b.partnerKey} className={two ? 'bg-yellow-100' : idx % 2 === 0 ? 'bg-purple-50' : 'bg-white'}>
+                    <th scope="row" className={`${td} text-left font-bold text-purple-900`}>{p.nameOrganization || b.site}<DeviceCountBadge n={b.allocated} /></th>
+                    <td className={td}>{p.prov || ''}</td>
+                    <td className={`${td} font-semibold whitespace-nowrap`}>{b.devices.length === 1 ? `Device ${b.devices[0]}` : `Devices ${joinNums(b.devices)}`}</td>
+                    {showMetrics && <td className={`${td} font-mono text-xs`}>{b.devices.map((n) => (byNo[n] && byNo[n].serial ? `${byNo[n].serial}${byNo[n].status === 'To confirm' ? ' (to confirm)' : ''}` : 'none yet')).join(', ')}</td>}
+                    {showMetrics && <td className={`${td} text-xs`}>{b.agreement}</td>}
+                    {showMetrics && <td className={`${td} text-xs`}>{b.holds}</td>}
+                    {!showMetrics && <td className={td}><StatusBadge status={p.status} /></td>}
+                  </tr>
+                );
+              })}
+              <tr className="bg-gray-100">
+                <th scope="row" className={`${td} text-left font-bold text-gray-800`}>No site yet</th>
+                <td className={td}></td>
+                <td className={`${td} font-semibold whitespace-nowrap`}>Devices {joinNums(c.noSite)}</td>
+                <td className={`${td} text-xs`} colSpan={showMetrics ? 3 : 1}>Devices {joinNums(c.toBuild)} are to be built. Device {joinNums(c.pending)} is pending approval.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-600">{c.devicesAllocated} spectrometers are allocated to {c.sitesAllocated} sites, Western's laboratory included; {c.sitesHolding} of the {c.sitesAllocated} hold one today.</p>
+        {showMetrics && (
+          <div>
+            <h3 className="font-bold text-lg text-purple-900 mb-2">All {c.total} devices</h3>
+            <div className="overflow-x-auto rounded-xl shadow border-2 border-purple-200">
+              <table className="w-full border-collapse text-sm">
+                <caption className="sr-only">Device register: one row per planned spectrometer</caption>
+                <thead>
+                  <tr className="bg-purple-800 text-white">{['No.', 'Funded under', 'Serial number', 'Allocated to', 'Where it is now', 'Last login', 'Status'].map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {reg.devices.map((d) => (
+                    <tr key={d.no} className={d.ofTwo ? 'bg-yellow-100' : 'bg-white'}>
+                      <th scope="row" className={`${td} text-center font-black text-base`}>{d.no}</th>
+                      <td className={`${td} text-xs`}>{d.fundedUnder}</td>
+                      <td className={`${td} font-mono text-xs ${d.serial ? 'font-bold' : 'text-gray-500 italic font-sans'}`}>{d.serial || (d.status === 'Not built' ? 'Not built' : 'None on record yet')}</td>
+                      <td className={`${td} font-semibold`}>{d.allocatedTo}{d.ofTwo && <span className="ml-2 text-xs font-black text-red-700 whitespace-nowrap">2 DEVICES ({d.ofTwo})</span>}</td>
+                      <td className={td}>{d.whereNow}</td>
+                      <td className={`${td} whitespace-nowrap`}>{d.lastLogin === 'None' ? '—' : d.lastLogin}</td>
+                      <td className={td}><span className={`inline-block px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap ${DEVICE_STATUS_CLS[d.status] || ''}`}>{d.status}</span></td>
+                    </tr>
+                  ))}
+                  <tr className="bg-gray-600 text-white"><th scope="colgroup" colSpan={7} className="p-2 text-left text-xs font-bold">Also on the project's scatr.ca account, not among the {c.total}. {c.loggedInOnAccount} devices have logged in on it: devices {numRange(builtNos)} and these {(reg.alsoOnAccount || []).length}.</th></tr>
+                  {(reg.alsoOnAccount || []).map((d) => (
+                    <tr key={d.serial} className="bg-white">
+                      <td className={td}></td>
+                      <td className={`${td} text-xs`}>To confirm</td>
+                      <td className={`${td} font-mono text-xs font-bold`}>{d.serial}</td>
+                      <td className={`${td} font-semibold`}>To confirm{d.label ? ` (${d.label})` : ''}</td>
+                      <td className={td}>{d.whereNow}</td>
+                      <td className={`${td} whitespace-nowrap`}>{d.lastLogin}</td>
+                      <td className={td}><span className={`inline-block px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap ${DEVICE_STATUS_CLS[d.status] || ''}`}>{d.status}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="list-disc ml-5 mt-3 text-xs text-gray-600 space-y-1">
+              <li>Yellow rows: sites with 2 spectrometers in their agreement. No login for more than six months: devices {joinNums(c.noLoginSixMonths)}.</li>
+              {(reg.notes || []).map((n) => <li key={n}>{n}</li>)}
+              <li>Source: {reg.document} ({reg.pull}).</li>
+            </ul>
           </div>
         )}
       </div>
