@@ -116,7 +116,7 @@ export const SiteDetails = ({ site, showMetrics = false }) => {
       <div><span className="font-semibold">Address:</span> {site.address}, {site.city}, {site.prov}{site.postal ? ` ${site.postal}` : ''}</div>
       {site.primaryContact && <div><span className="font-semibold">Primary contact:</span> {site.primaryContact}{site.email1 && <> · <a className="text-purple-700 underline" href={`mailto:${site.email1}`}>{site.email1}</a></>}{site.phone1 && <> · {site.phone1}</>}</div>}
       {site.additionalContact && <div><span className="font-semibold">Additional contact:</span> {site.additionalContact}{site.email2 && <> · <a className="text-purple-700 underline" href={`mailto:${site.email2}`}>{site.email2}</a></>}{site.phone2 && <> · {site.phone2}</>}</div>}
-      <div><span className="font-semibold">Devices:</span> {site.devicesAssigned}{!(site.devices?.length > 0) && site.deviceNos?.length > 0 && ` (device ${site.deviceNos.join(', ')}, in assembly)`}{site.devices?.length > 0 && (
+      <div><span className="font-semibold">Devices:</span> {site.devicesAssigned}{!(site.devices?.length > 0) && site.deviceNos?.length > 0 && ` (device ${site.deviceNos.join(', ')}, in production)`}{site.devices?.length > 0 && (
         <ul className="list-disc ml-5">{site.devices.map((d) => (
           <li key={d.deviceId}>{d.no ? <span className="font-semibold">Device {d.no}: </span> : null}{d.toConfirm && !showMetrics ? 'second device under the site agreement' : <><span className="font-mono">{d.serial}</span>{showMetrics ? ` (scatr.ca ID ${d.deviceId})` : ''}{d.lastScan ? ` · last scan ${fmtDate(d.lastScan)}` : ''}{d.note ? ` · ${d.note}` : ''}</>}</li>
         ))}</ul>
@@ -359,20 +359,20 @@ const ProvinceTiles = ({ byProv, devicesByProv }) => {
   );
 };
 
-/** One slot per planned instrument: built and allocated, in assembly, to be built, or pending approval. */
-const DeviceSlots = ({ built, assembly, toBuild, pending, total }) => {
+/** One slot per planned instrument: built and allocated, in production, to be built, or pending approval. */
+const DeviceSlots = ({ built, production, toBuild, pending, total }) => {
   const mounted = useMounted();
-  const slot = (i) => (i < built ? 'bg-indigo-600' : i < built + assembly ? 'bg-indigo-300' : i < built + assembly + toBuild ? 'bg-white border border-indigo-300' : 'bg-white border border-dashed border-gray-400');
+  const slot = (i) => (i < built ? 'bg-indigo-600' : i < built + production ? 'bg-indigo-300' : i < built + production + toBuild ? 'bg-white border border-indigo-300' : 'bg-white border border-dashed border-gray-400');
   return (
     <div>
-      <div className="flex flex-wrap gap-1 mt-3" role="img" aria-label={`${built} of ${total} spectrometers built and allocated, ${assembly} in assembly, ${toBuild} to be built, ${pending} pending approval`}>
+      <div className="flex flex-wrap gap-1 mt-3" role="img" aria-label={`${built} of ${total} spectrometers built and allocated, ${production} in production, ${toBuild} to be built, ${pending} pending approval`}>
         {Array.from({ length: total }, (_, i) => (
           <span key={i} className={`h-5 w-2.5 rounded-sm transition-all duration-500 ${slot(i)}`} style={{ transitionDelay: `${i * 25}ms`, opacity: mounted ? 1 : 0, transform: mounted ? 'none' : 'translateY(6px)' }} />
         ))}
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600 mt-2">
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-600" aria-hidden="true"></span>{built} built and allocated</span>
-        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-300" aria-hidden="true"></span>{assembly} in assembly</span>
+        <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-300" aria-hidden="true"></span>{production} in production</span>
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-white border border-indigo-300" aria-hidden="true"></span>{toBuild} to be built</span>
         <span className="flex items-center gap-1"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-white border border-dashed border-gray-400" aria-hidden="true"></span>{pending} approval pending</span>
       </div>
@@ -511,13 +511,13 @@ const DefinitionsTable = ({ stats, t, firstPocMonth }) => {
   const since = firstPocMonth ? fmtMonthLong(firstPocMonth) : 'the first scan';
   const rows = [
     ['Partner organization', 'An organization with a signed Collaborative Site Agreement.', 'Western (the project lead); organizations still in discussion; closed sites.', `${stats.signedPartners}`],
-    ['Operating site', 'A partner organization with a spectrometer in service.', 'Partners whose unit is still being built.', `${stats.activeSites - 1}, plus Western's laboratory`],
-    ['Installing', 'Agreement signed, instrument being built, installation booked.', '', `${installing.length}${installing.length ? ` (${names(installing)})` : ''}`],
+    ['Operating site', 'A partner organization with a spectrometer in service.', 'Partners whose unit is still in production.', `${stats.activeSites - 1}, plus Western's laboratory`],
+    ['Installing', 'Agreement signed, instrument in production, installation planned.', '', `${installing.length}${installing.length ? ` (${names(installing)})` : ''}`],
     ['Onboarding', 'In discussion with the project; agreement not yet signed.', 'Not included in any count above.', `${onboarding.length}${onboarding.length ? ` (${names(onboarding)})` : ''}`],
     ['Closed', 'A former site that no longer operates; its unit was returned and redeployed within the network.', 'Not counted anywhere.', `${closed.length}`],
     ['Planned spectrometers', `The ${(DEVICE_REGISTER.counts || {}).inAgreements} in the Health Canada agreements, plus ${(DEVICE_REGISTER.counts || {}).approvalPending} from additional funding that is pending final approval. Each has a number in the device register.`, '', `${stats.plannedDevicesTotal}`],
     ['Built and allocated', "A spectrometer that is built and allocated to a site under its agreement, Western's laboratory unit included. A unit on loan to another site, or away for repair, counts once, for the site it is allocated to.", '', `${stats.deployedDevices}`],
-    ['In assembly', 'Units being built for the installing sites.', '', `${stats.inAssemblyDevices}`],
+    ['In production', 'Units in production at Scatr for the installing sites.', '', `${stats.inProductionDevices}`],
     ['To be built', 'Units in the agreements that are not built yet and have no site yet.', '', `${stats.toBuildDevices}`],
     ['Approval pending', 'The unit from the additional funding. It has no site yet.', '', `${stats.approvalPendingDevices}`],
     ['Point-of-care scan', "A scan made under a partner site's account for which the instrument recorded a result.", "Calibration and other scans with no recorded result; scans under Western's account (next row); the admin and testing accounts.", `${t.pocAllTime.toLocaleString()} since ${since}; ${t.pocFiscalYearToDate.toLocaleString()} this fiscal year`],
@@ -598,11 +598,11 @@ export const NetworkSummary = ({ id = 'metrics', expandedDefault = false }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
           <KpiTile icon={Building2} tone="purple" value={<CountUp value={stats.signedPartners} />} label="Partner organizations with signed agreements"
             aside={<div className="text-right"><SparkBars series={growth} color="#a78bfa" label="Sites starting to scan, by year" /><div className="text-[10px] text-gray-500 mt-1">sites starting to scan {years[0]}–{years[years.length - 1]}</div></div>}>
-            <div className="text-xs text-gray-500 mt-2">{stats.activeSites - 1} operating sites · {stats.plannedSites} installing Dec 2026 · plus Western's laboratory{stats.onboarding > 0 && <> · {stats.onboarding} onboarding</>}</div>
+            <div className="text-xs text-gray-500 mt-2">{stats.activeSites - 1} operating sites · {stats.plannedSites} installing Dec 2026 or Jan 2027 · plus Western's laboratory{stats.onboarding > 0 && <> · {stats.onboarding} onboarding</>}</div>
           </KpiTile>
           <KpiTile icon={Zap} tone="indigo" value={<CountUp value={stats.deployedDevices} />} unit="built and allocated" label={`of ${stats.plannedDevicesTotal} planned spectrometers`}
             aside={<div className="text-right"><div className="text-2xl font-black text-indigo-600 leading-none">{stats.allocatedDevices}</div><div className="text-[10px] text-gray-500 mt-1">of {stats.plannedDevicesTotal} allocated to a site</div></div>}>
-            <DeviceSlots built={stats.deployedDevices} assembly={stats.inAssemblyDevices} toBuild={stats.toBuildDevices} pending={stats.approvalPendingDevices} total={stats.plannedDevicesTotal} />
+            <DeviceSlots built={stats.deployedDevices} production={stats.inProductionDevices} toBuild={stats.toBuildDevices} pending={stats.approvalPendingDevices} total={stats.plannedDevicesTotal} />
           </KpiTile>
           <KpiTile icon={Globe} tone="emerald" value={<CountUp value={stats.provinces.length} />} unit="of 13" label="Provinces and territories with partner sites"
             aside={<div className="text-right"><div className="text-2xl font-black text-emerald-600 leading-none"><CountUp value={stats.cities} /></div><div className="text-[10px] text-gray-500 mt-1">cities and towns</div></div>}>
@@ -775,9 +775,9 @@ export const PwlleTrainingSessions = ({ id = 'pwlle-sessions', expandedDefault =
 // ─── Device register (one row per planned spectrometer) ──────────────────────
 const DEVICE_STATUS_CLS = {
   'At site': 'bg-emerald-100 text-emerald-800', 'On loan': 'bg-orange-100 text-orange-800', 'Under repair': 'bg-orange-100 text-orange-800', 'To confirm': 'bg-red-100 text-red-800',
-  'In assembly': 'bg-sky-100 text-sky-800', 'Not built': 'bg-gray-200 text-gray-700', 'Approval pending': 'bg-gray-200 text-gray-700',
+  'In production': 'bg-sky-100 text-sky-800', 'Not built': 'bg-gray-200 text-gray-700', 'Approval pending': 'bg-gray-200 text-gray-700',
 };
-const BUILD_LABEL = { 'In assembly': 'In assembly', 'Not built': 'To be built', 'Approval pending': 'Approval pending' };
+const BUILD_LABEL = { 'In production': 'In production', 'Not built': 'To be built', 'Approval pending': 'Approval pending' };
 const joinNums = (a = []) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const numRange = (a = []) => (a.length > 2 && a[a.length - 1] - a[0] === a.length - 1 ? `${a[0]} to ${a[a.length - 1]}` : joinNums(a));
 /** "×1" / "×2" beside a site name: the number of spectrometers allocated to the site. Two-device sites are highlighted. */
@@ -792,7 +792,7 @@ export const DeviceRegisterSection = ({ id = 'devices', expandedDefault = false,
   const tiles = [
     [c.total, `planned: ${c.inAgreements} in the agreements, ${c.approvalPending} pending approval`, 'bg-indigo-50 border-indigo-200 text-indigo-900'],
     [c.builtAllocated, `built and allocated (devices ${numRange(builtNos)})${showMetrics ? `: ${c.located} located, device ${joinNums(c.toConfirm)} to confirm` : ''}`, 'bg-emerald-50 border-emerald-200 text-emerald-900'],
-    [(c.inAssembly || []).length, `in assembly (devices ${joinNums(c.inAssembly)})`, 'bg-sky-50 border-sky-200 text-sky-900'],
+    [(c.inProduction || []).length, `in production (devices ${joinNums(c.inProduction)})`, 'bg-sky-50 border-sky-200 text-sky-900'],
     [(c.toBuild || []).length, `to be built (devices ${joinNums(c.toBuild)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
     [(c.pending || []).length, `approval pending (device ${joinNums(c.pending)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
   ];

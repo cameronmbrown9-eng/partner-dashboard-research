@@ -46,7 +46,7 @@ export const SectionCard = ({ id, icon: Icon, title, subtitle, expanded, onToggl
 
 export const STATUS_META = {
   active: { label: 'Active', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: '#059669' },
-  'planned-install': { label: 'Install Dec 2026', cls: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706' },
+  'planned-install': { label: 'Install Dec 2026 or Jan 2027', cls: 'bg-amber-100 text-amber-800 border-amber-300', dot: '#d97706' },
   onboarding: { label: 'Onboarding', cls: 'bg-gray-100 text-gray-700 border-gray-300', dot: '#6b7280' },
   closed: { label: 'Closed', cls: 'bg-red-100 text-red-800 border-red-300', dot: '#b91c1c' },
 };

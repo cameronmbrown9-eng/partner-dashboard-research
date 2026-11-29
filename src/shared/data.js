@@ -45,7 +45,7 @@ export const networkStats = () => {
   const provinces = [...new Set(counted.map((p) => p.prov))].sort();
   const cities = new Set(counted.map((p) => `${p.city}|${p.prov}`)).size;
   const deployedDevices = active.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);     // built and allocated to an operating site
-  const allocatedDevices = counted.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);   // allocated to a site, built or in assembly
+  const allocatedDevices = counted.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0);   // allocated to a site, built or in production
   return {
     signedPartners: signed.length,
     onboarding: ONBOARDING_PARTNERS.length,
@@ -56,7 +56,7 @@ export const networkStats = () => {
     deployedDevices,
     allocatedDevices,
     plannedInstallDevices: planned.reduce((n, p) => n + Number(p.devicesAssigned || 0), 0),
-    inAssemblyDevices: registerCount('In assembly'),
+    inProductionDevices: registerCount('In production'),
     toBuildDevices: registerCount('Not built'),
     approvalPendingDevices: registerCount('Approval pending'),
     devicesToAssign: Math.max(0, PLANNED_DEVICES_TOTAL - allocatedDevices),

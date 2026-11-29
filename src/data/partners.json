@@ -1,7 +1,7 @@
 {
  "lastUpdated": "2026-11-29",
  "plannedDevicesTotal": 29,
- "plannedDevicesNote": "Project plan: 29 spectrometers by Mar 2028: 28 in the Health Canada agreements and 1 from additional funding, final approval pending. Device register of 27 Nov 2026: 24 built and allocated, 2 in assembly, 2 to be built, 1 approval pending",
+ "plannedDevicesNote": "Project plan: 29 spectrometers by Mar 2028: 28 in the Health Canada agreements and 1 from additional funding, final approval pending. Device register of 27 Nov 2026: 24 built and allocated, 2 in production, 2 to be built, 1 approval pending",
  "source": "Protocol V5 (13 Oct 2026), site agreements, exemption letters, the device register of 27 Nov 2026 (scatr.ca pull of 27 Nov 2026: device list, last logins, last scans), partner correspondence",
  "deviceRegister": {
   "title": "Scatr Series One devices: count and location",
@@ -17,7 +17,7 @@
    "toConfirm": [
     14
    ],
-   "inAssembly": [
+   "inProduction": [
     25,
     26
    ],
@@ -360,9 +360,9 @@
     "partnerKey": "cmhahp",
     "allocatedTo": "CMHA Huron Perth",
     "ofTwo": null,
-    "whereNow": "Scatr, in assembly",
+    "whereNow": "Scatr, in production",
     "lastLogin": "None",
-    "status": "In assembly"
+    "status": "In production"
    },
    {
     "no": 26,
@@ -372,9 +372,9 @@
     "partnerKey": "bras",
     "allocatedTo": "BRAS Outaouais",
     "ofTwo": null,
-    "whereNow": "Scatr, in assembly",
+    "whereNow": "Scatr, in production",
     "lastLogin": "None",
-    "status": "In assembly"
+    "status": "In production"
    },
    {
     "no": 27,
@@ -662,7 +662,7 @@
     "devices": [
      25
     ],
-    "holds": "None yet. Device 25 is in assembly."
+    "holds": "None yet. Device 25 is in production."
    },
    {
     "partnerKey": "bras",
@@ -672,13 +672,13 @@
     "devices": [
      26
     ],
-    "holds": "None yet. Device 26 is in assembly."
+    "holds": "None yet. Device 26 is in production."
    }
   ],
   "notes": [
    "A device is named by its number in this register and its serial number. The site is the one in the site agreement; scatr.ca registration labels are not used (devices 2 and 11 carry each other's label, and device 23 is still registered to Prairie Harm Reduction).",
    "Last login is the most recent record of any kind on a device. A scan is counted only when it has a result, so a device's last scan can be earlier than its last login.",
-   "Devices 25 and 26 are in assembly for CMHA Huron Perth and BRAS Outaouais; they appear on scatr.ca once commissioned."
+   "Devices 25 and 26 are in production for CMHA Huron Perth and BRAS Outaouais, waiting on parts (meeting of 26 Nov 2026). Assembly is aimed for mid-December. Delivery and training are planned for the third week of December 2026 if the parts arrive on time, otherwise January 2027. They appear on scatr.ca once commissioned."
   ]
  },
  "partners": [
@@ -1797,7 +1797,7 @@
    "lng": -80.983,
    "coordsApprox": true,
    "status": "planned-install",
-   "statusNote": "Agreement signed 28 Aug 2026; device delivery and training planned for Dec 2026",
+   "statusNote": "Agreement signed 28 Aug 2026; device delivery and training planned for Dec 2026 or Jan 2027",
    "notes": [
     "Finance: Sana Ali, Director of Corporate Services, sana.ali@cmhahuronperth.com, 519-271-6819",
     "Exemption application to follow device installation"
@@ -1832,7 +1832,7 @@
    "lng": -75.717,
    "coordsApprox": true,
    "status": "planned-install",
-   "statusNote": "Agreement effective 13 Aug 2026, signed by BRAS 28 Sep 2026; device delivery and training planned for Dec 2026",
+   "statusNote": "Agreement effective 13 Aug 2026, signed by BRAS 28 Sep 2026; device delivery and training planned for Dec 2026 or Jan 2027",
    "reviewNotes": [
     "Confirm Western and Scatr countersignatures on the agreement"
    ],
