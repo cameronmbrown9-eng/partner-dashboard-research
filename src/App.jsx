@@ -198,7 +198,7 @@ const FY_FACTS = {
   'FY2024-25': { period: 'Apr 2024 – Mar 2025', facts: ['Phase 2 agreement effective 27 Jun 2024 (signed Nov 2024); Amending Agreement #1 signed 11 Mar 2025', 'Year 1 partner sites onboarded', 'Drug-Checking Peer program: focus groups and first DCP certifications at Sanguen, Grey County and RHAC (Jan–Mar 2025)', 'Ontario Community Care and Recovery Act closures affect Sanguen, Guelph CHC and Hamilton Urban Core (Mar 2025)'] },
   'FY2025-26': { period: 'Apr 2025 – Mar 2026', facts: ['Year 2 partner sites onboarded; 22 sites with 24 devices by Dec 2025', 'Paper published in Harm Reduction Journal, 8 Feb 2026', 'Phase 2 DCP certification begins (Avenue B 27 Mar 2026)', 'Ontario CTS funding change announced 13 Mar 2026; Prairie Harm Reduction exemption suspended 30 Mar 2026'] },
   'FY2026-27': { period: 'Apr 2026 – Mar 2027', facts: ['LOFT Community Services joins (agreement 12 Aug 2026); CMHA Huron Perth and BRAS Outaouais agreements executed, installs Dec 2026', 'Western mass spectrometry paused from Jul 2026 pending recruitment; Drug Analysis Service referral pathway', 'HSREB amendment approved 13 Oct 2026 (Protocol V5, device-use LOIC V3)', 'Windsor-Essex County Health Unit onboarding; Casey House prospective'] },
-  'FY2027-28': { period: 'Apr 2027 – Mar 2028', facts: ['Remaining spectrometers to be assigned (plan: 28 by project end)', 'Final reporting and evaluation; sustainability planning'] },
+  'FY2027-28': { period: 'Apr 2027 – Mar 2028', facts: ['Remaining spectrometers to be built and assigned (plan: 29 by project end, 1 pending final approval)', 'Final reporting and evaluation; sustainability planning'] },
 };
 
 const PerformanceReport = () => {
