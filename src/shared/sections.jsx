@@ -775,7 +775,7 @@ export const PwlleTrainingSessions = ({ id = 'pwlle-sessions', expandedDefault =
 // ─── Device register (one row per planned spectrometer) ──────────────────────
 const DEVICE_STATUS_CLS = {
   'At site': 'bg-emerald-100 text-emerald-800', 'On loan': 'bg-orange-100 text-orange-800', 'Under repair': 'bg-orange-100 text-orange-800', 'To confirm': 'bg-red-100 text-red-800',
-  'In production': 'bg-sky-100 text-sky-800', 'Not built': 'bg-gray-200 text-gray-700', 'Approval pending': 'bg-gray-200 text-gray-700',
+  'In production': 'bg-sky-100 text-sky-800', 'Not built': 'bg-gray-200 text-gray-700', 'Approval pending': 'bg-gray-200 text-gray-700', "Scatr's own": 'bg-gray-200 text-gray-700',
 };
 const BUILD_LABEL = { 'In production': 'In production', 'Not built': 'To be built', 'Approval pending': 'Approval pending' };
 const joinNums = (a = []) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -791,7 +791,7 @@ export const DeviceRegisterSection = ({ id = 'devices', expandedDefault = false,
   const builtNos = reg.devices.filter((d) => !BUILD_LABEL[d.status]).map((d) => d.no);
   const tiles = [
     [c.total, `planned: ${c.inAgreements} in the agreements, ${c.approvalPending} pending approval`, 'bg-indigo-50 border-indigo-200 text-indigo-900'],
-    [c.builtAllocated, `built and allocated (devices ${numRange(builtNos)})${showMetrics ? `: ${c.located} located, device ${joinNums(c.toConfirm)} to confirm` : ''}`, 'bg-emerald-50 border-emerald-200 text-emerald-900'],
+    [c.builtAllocated, `built and allocated (devices ${numRange(builtNos)})${showMetrics ? ((c.toConfirm || []).length ? `: ${c.located} located, device ${joinNums(c.toConfirm)} to confirm` : ': all located') : ''}`, 'bg-emerald-50 border-emerald-200 text-emerald-900'],
     [(c.inProduction || []).length, `in production (devices ${joinNums(c.inProduction)})`, 'bg-sky-50 border-sky-200 text-sky-900'],
     [(c.toBuild || []).length, `to be built (devices ${joinNums(c.toBuild)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
     [(c.pending || []).length, `approval pending (device ${joinNums(c.pending)})`, 'bg-gray-50 border-gray-200 text-gray-800'],
@@ -863,13 +863,13 @@ export const DeviceRegisterSection = ({ id = 'devices', expandedDefault = false,
                       <td className={td}><span className={`inline-block px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap ${DEVICE_STATUS_CLS[d.status] || ''}`}>{d.status}</span></td>
                     </tr>
                   ))}
-                  <tr className="bg-gray-600 text-white"><th scope="colgroup" colSpan={7} className="p-2 text-left text-xs font-bold">Also on the project's scatr.ca account, not among the {c.total}. {c.loggedInOnAccount} devices have logged in on it: devices {numRange(builtNos)} and these {(reg.alsoOnAccount || []).length}.</th></tr>
+                  <tr className="bg-gray-600 text-white"><th scope="colgroup" colSpan={7} className="p-2 text-left text-xs font-bold">Also on the project's scatr.ca account, not among the {c.total}{reg.alsoOnAccountNote ? `: ${reg.alsoOnAccountNote}` : ''}. {c.loggedInOnAccount} devices have logged in on the account: devices {numRange(builtNos)} and these {(reg.alsoOnAccount || []).length}.</th></tr>
                   {(reg.alsoOnAccount || []).map((d) => (
                     <tr key={d.serial} className="bg-white">
                       <td className={td}></td>
-                      <td className={`${td} text-xs`}>To confirm</td>
+                      <td className={`${td} text-xs`}>{d.fundedUnder || 'To confirm'}</td>
                       <td className={`${td} font-mono text-xs font-bold`}>{d.serial}</td>
-                      <td className={`${td} font-semibold`}>To confirm{d.label ? ` (${d.label})` : ''}</td>
+                      <td className={`${td} font-semibold`}>{d.allocatedTo || 'To confirm'}{d.label ? ` (${d.label})` : ''}</td>
                       <td className={td}>{d.whereNow}</td>
                       <td className={`${td} whitespace-nowrap`}>{d.lastLogin}</td>
                       <td className={td}><span className={`inline-block px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap ${DEVICE_STATUS_CLS[d.status] || ''}`}>{d.status}</span></td>

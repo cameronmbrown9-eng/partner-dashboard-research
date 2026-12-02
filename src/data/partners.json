@@ -1,22 +1,20 @@
 {
- "lastUpdated": "2026-11-30",
+ "lastUpdated": "2026-12-02",
  "plannedDevicesTotal": 29,
- "plannedDevicesNote": "Project plan: 29 spectrometers by Mar 2028: 28 in the Health Canada agreements and 1 from additional funding, final approval pending. Device register of 27 Nov 2026: 24 built and allocated, 2 in production, 2 to be built, 1 approval pending",
- "source": "Protocol V5 (13 Oct 2026), site agreements, exemption letters, the device register of 27 Nov 2026 (scatr.ca pull of 27 Nov 2026: device list, last logins, last scans), partner correspondence",
+ "plannedDevicesNote": "Project plan: 29 spectrometers by Mar 2028: 28 in the Health Canada agreements and 1 from additional funding, final approval pending. Device register of 2 Dec 2026: 24 built and allocated, 2 in production, 2 to be built, 1 approval pending",
+ "source": "Protocol V5 (13 Oct 2026), site agreements, exemption letters, the device register of 2 Dec 2026 (scatr.ca pull of 27 Nov 2026: device list, last logins, last scans; Scatr's confirmations of 2 Dec 2026), partner correspondence",
  "deviceRegister": {
   "title": "Scatr Series One devices: count and location",
-  "asOf": "2026-11-27",
+  "asOf": "2026-12-02",
   "pull": "scatr.ca pull of 27 Nov 2026, 11:15",
-  "document": "HealthCan-UWO/Scatr devices - count and location - 27 Nov 2026",
+  "document": "HealthCan-UWO/Scatr devices - count and location - 2 Dec 2026",
   "counts": {
    "total": 29,
    "inAgreements": 28,
    "approvalPending": 1,
    "builtAllocated": 24,
-   "located": 23,
-   "toConfirm": [
-    14
-   ],
+   "located": 24,
+   "toConfirm": [],
    "inProduction": [
     25,
     26
@@ -40,6 +38,7 @@
    "noLoginSixMonths": [
     2,
     6,
+    14,
     16,
     18,
     20
@@ -228,9 +227,9 @@
     "partnerKey": "ensemble",
     "allocatedTo": "Ensemble",
     "ofTwo": "2 of 2",
-    "whereNow": "To confirm",
-    "lastLogin": "None at a site",
-    "status": "To confirm"
+    "whereNow": "At site (Moncton, NB)",
+    "lastLogin": "None at the site",
+    "status": "At site"
    },
    {
     "no": 15,
@@ -418,17 +417,21 @@
     "serial": "VT73E0MYFCFD",
     "scatrId": 2,
     "label": "Scatr demo device",
-    "whereNow": "To confirm (last login LOFT, 10 Jul 2026)",
+    "fundedUnder": "Not a project device",
+    "allocatedTo": "Scatr",
+    "whereNow": "Last login LOFT, 10 Jul 2026, for the Health Canada site visit",
     "lastLogin": "10 Jul 2026 (LOFT)",
-    "status": "To confirm"
+    "status": "Scatr's own"
    },
    {
     "serial": "8JF8TA2JT8FG",
     "scatrId": 25,
     "label": "",
-    "whereNow": "To confirm (Scatr's office, 12 Sep 2025)",
+    "fundedUnder": "Not a project device",
+    "allocatedTo": "Scatr",
+    "whereNow": "Scatr's office, 12 Sep 2025 (Ari). No later record",
     "lastLogin": "None at a site",
-    "status": "To confirm"
+    "status": "Scatr's own"
    }
   ],
   "bySite": [
@@ -552,7 +555,7 @@
      14,
      17
     ],
-    "holds": "Device 17. Device 14 not verified."
+    "holds": "Devices 14 and 17."
    },
    {
     "partnerKey": "cochrane",
@@ -678,8 +681,11 @@
   "notes": [
    "A device is named by its number in this register and its serial number. The site is the one in the site agreement; scatr.ca registration labels are not used (devices 2 and 11 carry each other's label, and device 23 is still registered to Prairie Harm Reduction).",
    "Last login is the most recent record of any kind on a device. A scan is counted only when it has a result, so a device's last scan can be earlier than its last login.",
-   "Devices 25 and 26 are in production for CMHA Huron Perth and BRAS Outaouais, waiting on parts (meeting of 26 Nov 2026). Assembly is aimed for mid-December. Delivery and training are planned for the third week of December 2026 if the parts arrive on time, otherwise January 2027. They appear on scatr.ca once commissioned."
-  ]
+   "Devices 25 and 26 are in production for CMHA Huron Perth and BRAS Outaouais, waiting on parts (meeting of 26 Nov 2026). Assembly is aimed for mid-December. Delivery and training are planned for the third week of December 2026 if the parts arrive on time, otherwise January 2027. They appear on scatr.ca once commissioned.",
+   "Device 14 (ANWSBX5GWRFF) is Ensemble's second device. Scatr confirmed on 2 Dec 2026 that it was delivered on 27 Mar 2026; the first was delivered on 24 Jul 2025. Device 14 has not logged in at the site.",
+   "VT73E0MYFCFD and 8JF8TA2JT8FG are Scatr's own devices (Scatr, 2 Dec 2026). They are on the project's scatr.ca account and are not among the 29."
+  ],
+  "alsoOnAccountNote": "Scatr's own devices, not part of the project (confirmed by Scatr, 2 Dec 2026)"
  },
  "partners": [
   {
@@ -711,7 +717,7 @@
     "Mass spectrometry confirmation service paused since Jul 2026 (analyst position being recruited)"
    ],
    "reviewNotes": [
-    "ANWSBX5GWRFF (scatr.ca ID 17, registered to Western) is device 14 in the device register, allocated to Ensemble by elimination; its location is to confirm"
+    "ANWSBX5GWRFF (scatr.ca ID 17, registered to Western) is device 14 in the device register, Ensemble's second device, delivered 27 Mar 2026 (Scatr, 2 Dec 2026); its scatr.ca registration is to update"
    ],
    "exemptionType2": "NA",
    "status": "active",
@@ -1247,7 +1253,7 @@
     "Provincial fixed exemption valid to 30 Sep 2026 (renewal status to confirm)"
    ],
    "reviewNotes": [
-    "Devices restored to 2 on 29 Nov 2026: the site agreement of 1 Jun 2025 gives two devices and two computers (devices 14 and 17 in the device register); device 14 is to confirm",
+    "Devices restored to 2 on 29 Nov 2026: the site agreement of 1 Jun 2025 gives two devices and two computers (devices 14 and 17 in the device register). Scatr confirmed both on 2 Dec 2026: the first delivered 24 Jul 2025, the second (device 14) 27 Mar 2026; device 14 has not logged in at the site",
     "Mobile exemption shown as pending in Mar 2026 — status to confirm"
    ],
    "exemptionType2": "NA",
@@ -1260,8 +1266,7 @@
      "serial": "ANWSBX5GWRFF",
      "scatrName": "Scatr Series One",
      "lastScan": null,
-     "note": "Second device under the site agreement of 1 Jun 2025. Location to confirm.",
-     "toConfirm": true
+     "note": "Second device under the site agreement of 1 Jun 2025. Delivered 27 Mar 2026."
     },
     {
      "no": 17,
